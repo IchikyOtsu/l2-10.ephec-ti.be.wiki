@@ -42,7 +42,7 @@ Si cette commande ne retourne rien, cela signifie qu'il n'y a pas d'erreurs de s
 
 ### `named-checkzone`
 
-Cet outil vérifie la syntaxe d'un fichier de zone DNS. Il est utile pour s'assurer que vos enregistrements DNS sont correctement formatés avant de charger la zone dans BIND.
+Cet outil vérifie la syntaxe d'un fichier de zone DNS. Il est utile pour s'assurer que nos enregistrements DNS sont correctement formatés avant de charger la zone dans BIND.
 
 ```bash
 named-checkzone l2-10.ephec-ti.be /etc/bind/l2-10.ephec-ti.be.zone
