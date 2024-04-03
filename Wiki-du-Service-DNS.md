@@ -28,7 +28,7 @@ Le fichier de zone contient des enregistrements DNS tels que SOA, NS, et A.
 
 ## Vérification et Diagnostic
 
-Pour vérifier et diagnostiquer la configuration DNS, vous pouvez utiliser les outils suivants:
+Pour vérifier et diagnostiquer la configuration DNS, on peut utiliser les outils suivants:
 
 ### `named-checkconf`
 
