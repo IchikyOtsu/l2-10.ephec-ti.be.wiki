@@ -1,4 +1,3 @@
-Bien sûr, voici une explication plus détaillée de chaque partie de la configuration Nginx que vous avez fournie :
 
 ```nginx
 # Bloc de configuration global
@@ -54,11 +53,8 @@ http {
     }
 }
 ```
-
-**Explication en Markdown :**
-
 1. **Bloc de configuration global** :
-   - `events {}`: Ce bloc est utilisé pour définir des options spécifiques aux événements du serveur Nginx, mais dans ce cas, il est laissé vide, ce qui signifie qu'aucune option spécifique n'est configurée pour les événements.
+   - `events {}`: Ce bloc est utilisé pour définir des options spécifiques aux événements du serveur Nginx.
 
 2. **Configuration des logs** :
    - `log_format log_per_virtualhost '[$host] $remote_addr [$time_local]  $status "$request" $body_bytes_sent';`: Cette ligne définit un format de journalisation personnalisé nommé `log_per_virtualhost`. Il enregistre des informations telles que l'hôte, l'adresse IP du client, le temps local, le statut de la requête, la requête elle-même et la taille de la réponse.
@@ -72,5 +68,3 @@ http {
    - Les directives `ssl_certificate` et `ssl_certificate_key` spécifient les chemins vers les certificats SSL et les clés privées SSL pour chaque serveur virtuel HTTPS.
    - La directive `root` spécifie le répertoire racine où se trouvent les fichiers du site web pour chaque serveur virtuel.
    - Le serveur virtuel hébergeant `www.l2-10.ephec-ti.be` prend également en charge les scripts PHP grâce à la directive `location` qui traite les fichiers PHP à l'aide de FastCGI.
-
-En résumé, cette configuration Nginx définit deux serveurs virtuels pour héberger deux sites web distincts sur le même serveur. Toutes les requêtes HTTP sont redirigées vers HTTPS. Le premier site prend en charge les scripts PHP, tandis que le deuxième ne le fait pas.
