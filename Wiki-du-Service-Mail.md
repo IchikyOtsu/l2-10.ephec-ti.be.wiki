@@ -7,6 +7,7 @@
 ## Le Reverse DNS du serveur mail correspond au Forward DNS (record A) du MX du sous-domaine
 ## Les communications mail sont chiffrées avec TLS et un certificat valide
 ## SPF est correctement configuré pour le sous-domaine
+![SPF](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/01e10cc1-ddc7-427f-875e-4e3ceaae88ad)
 ## Les emails possèdent une signature DKIM validable par n'importe quel client
 ## Une politique DMARC cohérente et correcte est définie pour le sous-domaine
 ## Les étudiants montrent que leur service mail passe les checks de MXToolbox et de DKIM Validator
