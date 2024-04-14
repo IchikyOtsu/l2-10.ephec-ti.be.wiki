@@ -1,7 +1,9 @@
 # État d'avancement dans le TP7
 
 ## Le groupe est en mesure d'envoyer un mail depuis une adresse de son sous-domaine vers une autre adresse de son sous-domaine
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/e04d6670-e7d4-450e-bd5e-2f4541a107c3)
 ## Le groupe est en mesure d'envoyer et de recevoir un mail avec n'importe quelle adresse mail extérieure
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/085c8f03-10f6-4995-a70d-1fdee5241584)
 ## Le Reverse DNS du serveur mail correspond au Forward DNS (record A) du MX du sous-domaine
 ## Les communications mail sont chiffrées avec TLS et un certificat valide
 ## SPF est correctement configuré pour le sous-domaine
