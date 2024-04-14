@@ -9,8 +9,8 @@
 ## SPF est correctement configuré pour le sous-domaine
 ![SPF](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/01e10cc1-ddc7-427f-875e-4e3ceaae88ad)
 ## Les emails possèdent une signature DKIM validable par n'importe quel client
+![DKIM](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/8cc14d6a-6d2d-4033-bdaf-b1880d39f003)
 ## Une politique DMARC cohérente et correcte est définie pour le sous-domaine
 ![DMARC](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/471491aa-ab09-4b79-819e-7c18f1bd26e9)
 ## Les étudiants montrent que leur service mail passe les checks de MXToolbox et de DKIM Validator
-![DKIM](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/8cc14d6a-6d2d-4033-bdaf-b1880d39f003)
 ## Les étudiants montrent que Spam Assassin est activé et analyse correctement les mails entrants
