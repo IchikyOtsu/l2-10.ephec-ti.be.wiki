@@ -16,5 +16,6 @@
 ![DMARC](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/471491aa-ab09-4b79-819e-7c18f1bd26e9)
 ## Les étudiants montrent que leur service mail passe les checks de MXToolbox et de DKIM Validator
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/15a61d9d-17d2-4d90-9cf2-c2cd033f14ce)
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/57230dd2-3abe-454a-a35a-c2f1cd2361bd)
 ## Les étudiants montrent que Spam Assassin est activé et analyse correctement les mails entrants
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/3255704f-abcc-48b1-b5b5-2215897fce2f)
