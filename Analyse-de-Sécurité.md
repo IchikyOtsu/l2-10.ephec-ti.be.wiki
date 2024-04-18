@@ -123,14 +123,13 @@ Sur la base des vulnérabilités et menaces identifiées, nous avons évalué le
 
 
 # Contre-mesures
-- **ID spoofing** et **Cache Poisoning** : _Utilisation de DNSSEC_.
-- **DDOS** : _Mise en place d'un serveur de backup_.
-- **Attaques brute force SSH** : _Utilisation de mots de passe forts et de Fail2Ban_.
-- **Injections SQL** : _Utilisation de pare-feu applicatif et requêtes paramétrées_.
+- **ID spoofing** et **Cache Poisoning** : _Utilisation de DNSSEC_. Le DNSSEC (Domain Name System Security Extensions), consiste en des signatures cryptographiques ajoutées aux enregistrements DNS pour sécuriser les données transitant sur les réseaux IP. Son objectif est de garantir l'authenticité et l'intégrité des informations DNS.
+- **DDOS** : _Mise en place d'un serveur de backup_. Pour restaurer rapidement ses services après une attaque DDoS, une organisation peut opter pour des systèmes redondants et des sauvegardes régulières. Les solutions anti-DDoS, telles que les pare-feux applicatifs web (WAF), sont essentielles pour contrer ces attaques. Bien que le concept de ces solutions soit simple, leur mise en œuvre pratique nécessite une allocation minutieuse des ressources disponibles.
+- **Attaques brute force SSH** : _Utilisation de mots de passe forts et de Fail2Ban_. Des mots de passe robustes et une gestion rigoureuse sont essentiels pour contrer les attaques par force brute. Fail2Ban, par exemple, surveille les tentatives de connexion infructueuses et bloque automatiquement les adresses IP suspectes, réduisant ainsi le risque d'attaques.
+- **Injections SQL** : _Utilisation de pare-feu applicatif et requêtes paramétrées_. Les pare-feu applicatifs examinent le trafic HTTP/HTTPS au niveau de l'application pour détecter et bloquer les attaques web, tandis que l'utilisation de requêtes paramétrées garantit l'intégrité des requêtes SQL en empêchant toute manipulation ultérieure par des attaquants.
 - **Cross-Site Scripting** : _Validation des données avant affichage_.
 - **Spam** et **Phishing** : _Activation de SpamAssassin et configuration de DMARC_. SpamAssassin analyse les e-mails entrants en utilisant divers critères pour détecter et bloquer les messages non sollicités. Il vérifie également si les adresses du destinataire et du serveur d'envoi sont répertoriées dans des listes noires anti-spam et valide la conformité de l'e-mail avec les normes établies. De son côté, le DMARC (Domain-based Message Authentication, Reporting, and Conformance) est un protocole de sécurité des e-mails qui vérifie l'authenticité des expéditeurs en se basant sur les protocoles DNS, DKIM et SPF, et spécifie les actions à prendre en cas d'échec de la validation..            
 - **Menace physique du serveur** : _Accès protégé au local_.
-
 # Gestion des risques résiduels et procédures de détection/réaction/récupération
 
 Malgré la mise en place des contre-mesures détaillées précédemment, il subsistera toujours un certain niveau de risque résiduel, soit par choix (risques acceptés car trop coûteux à traiter par rapport à leur impact potentiel), soit par méconnaissance (risques non identifiés, comme des vulnérabilités zero-day).
