@@ -1,13 +1,22 @@
 # Schéma réseau - Analyse de sécurité
 ## Légende :
+Notre infrastructure est hébergée sur un VPS chez OVH avec l'IP publique 54.37.15.108.
+
+Le VPS exécute Ubuntu 20.04 LTS et héberge plusieurs conteneurs Docker :
+
+    web : Serveur Nginx, ports 80 et 443 exposés
+    php : Application PHP, réseau interne avec web
+    db : Base de données MariaDB, réseau interne avec php
+    dns : Serveur Bind9, port 53 UDP/TCP exposé
+    mailserver : Serveur mail, ports SMTP (25, 465, 587) et IMAP (143, 993) exposés
+
+Les données persistentes sont stockées dans des volumes Docker dédiés.
 ...
 ## Schéma :
 ...
 # Identification des biens à sécuriser
-### Hôte Docker (VPS)
-- Adresse IP : 54.37.15.108
-- Nom du VPS : ...
-- Pourquoi le protéger : ...
+### Serveur Hôte (VPS)
+Le serveur VPS lui-même, qui héberge l'ensemble des services. Une compromission de ce serveur aurait un impact sur l'ensemble des autres serveurs. Son IP est 54.37.15.108. 
 ### Serveur DNS
 - Sous-domaine DNS : l2-10.ephec-ti.be
 - Ports ouverts : 53 TCP/UDP, 853 TCP
