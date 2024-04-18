@@ -48,74 +48,87 @@ Ces données peuvent être ciblées par des attaquants cherchant à les voler, l
 Notre nom de domaine `l2-10.ephec-ti.be` constitue notre identité sur Internet. Au-delà de l'aspect technique (résolution DNS), ce nom véhicule notre réputation en ligne. Si un attaquant réussissait à prendre le contrôle de notre domaine, il pourrait rediriger nos utilisateurs vers un site malveillant, intercepter nos emails, ou envoyer des messages frauduleux en notre nom. Cela nuirait gravement à notre image et à la confiance que nous accordent nos utilisateurs.  
 Pour protéger ce bien, il est important de sécuriser notre serveur DNS (DNSSEC, restriction des transferts de zone...), mais aussi de protéger notre compte chez le registrar (authentification forte, surveillance des modifications...).
 
+
 # Vulnérabilités et menaces
 
-- Probabilité : Faible (1), Moyenne (2), Élevée (3)
-- Impact : Limité (1), Significatif (2), Critique (3)
-- Criticité = Probabilité x Impact
+### Serveur DNS
 
+| Menace | Description | Vulnérabilités |
+|--------|-------------|----------------|
+| ID spoofing | Falsification des réponses DNS pour rediriger le trafic | Prévisibilité des IDs, absence de vérification d'authenticité, manque de sécurité réseau |
+| Cache poisoning | Corruption des données dans le cache DNS pour rediriger le trafic | Absence de validation des réponses, mauvaise gestion des autorisations |
+| Déni de service | Indisponibilité du service DNS suite à une surcharge de requêtes | Faiblesse dans le traitement des requêtes, vulnérabilités d'amplification |
 
-| ID | Composant | Menace | Vulnérabilité | Probabilité | Impact | Criticité |
-|----|-----------|--------|---------------|-------------|--------|-----------|
-| 01 | VPS  | Accès non autorisé | Mots de passe faibles, SSH ouvert | 2 | 3 | 6 |
-| 02 | Conteneurs | Élévation de privilèges | Mauvaise configuration des droits | 1 | 3 | 3 | 
-| 03 | `web` | Déni de service HTTP | Pas de limitation du nombre de requêtes | 2 | 2 | 4 |  
-| 04 | `php` | Injection SQL | Entrées utilisateur non filtrées | 3 | 3 | 9 |
-| 05 | `php` | Exécution de code arbitraire | Upload de fichier non restreint | 2 | 3 | 6 |
-| 06 | `db` | Accès non autorisé | Mots de passe faibles, connexions non chiffrées | 2 | 3 | 6 |
-| 07 | `dns` | Cache poisoning | Pas de validation des enregistrements | 1 | 2 | 2 |
-| 08 | `dns` | Usurpation de nom de domaine | Pas de DNSSEC  | 2 | 3 | 6 |
-| 09 | `mailserver` | Envoi de spam | Serveur en open relay | 2 | 2 | 4 | 
-| 10 | `mailserver` | Accès aux emails | Pas de chiffrement TLS des connexions | 1 | 3 | 3 |
-| 11 | Toutes les données | Vol ou destruction | Accès non autorisé, ransomware | 2 | 3 | 6 |
-| 12 | Données utilisateurs | Violation de confidentialité | Fuite de données, accès non autorisé | 2 | 3 | 6 |
+### Serveur Web
 
+| Menace | Description | Vulnérabilités |
+|--------|-------------|----------------|
+| Déni de service | Indisponibilité du site web suite à une surcharge de requêtes | Vulnérabilités dans le traitement des requêtes HTTP, attaques de type Slowloris ou Slow POST |
+| Accès non autorisé | Accès illégitimes au serveur ou aux données | Mauvaise configuration des autorisations, absence d'authentification forte |
+| Failles cryptographiques | Compromission de la confidentialité et de l'intégrité des données | Utilisation de protocoles obsolètes, faiblesse de chiffrement, absence de chiffrement |
+| Injection SQL | Exécution de requêtes SQL malveillantes via les entrées utilisateur | Permissions excessives en BDD, manque de validation des entrées, requêtes non paramétrées |
+| Cross-Site Scripting (XSS) | Injection et exécution de code JavaScript malveillant dans le navigateur | Manque de validation des entrées, absence de politique de sécurité navigateur |
+| Exécution de code arbitraire | Upload et exécution de code malveillant sur le serveur | Upload de fichier non restreint, vulnérabilités d'inclusion, utilisation de fonctions dangereuses |
 
+### Serveur Mail
 
+| Menace | Description | Vulnérabilités |
+|--------|-------------|----------------|
+| Déni de service | Indisponibilité du service mail suite à une surcharge de requêtes | Vulnérabilités dans le traitement des requêtes SMTP, attaques par backscatter |
+| Accès non autorisé | Accès illégitimes aux boîtes mail ou au serveur | Gestion trop permissive des autorisations, absence de chiffrement des connexions |
+| Failles cryptographiques | Compromission de la confidentialité et de l'intégrité des emails | Utilisation de protocoles obsolètes, faiblesse de chiffrement, absence de chiffrement |
+| Fuite de données | Compromission de la confidentialité des communications | Manque de chiffrement, mauvaise configuration, vulnérabilités logicielles |
+| Perte d'intégrité des données | Altération des emails stockés ou échangés | Mauvaise configuration, absence de chiffrement et de signature |
+| Compromission du serveur | Prise de contrôle du serveur de mail | Vulnérabilités logicielles, accès non autorisés, mauvaise configuration |
+| Spam | Utilisation abusive du serveur pour l'envoi massif de spam | Mauvaise configuration anti-spam, absence de surveillance |
 
+## 4. Analyse des risques
 
-# Analyse des risques
-Serveur DNS
------------
+Sur la base des vulnérabilités et menaces identifiées, nous avons évalué les risques en termes de probabilité et d'impact.
 
-| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
-|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
-| ID spoofing                   | Faible      | Fort   | Moyen                 | DNSSEC, restriction des transferts de zone |
-| Cache poisoning               | Faible      | Fort   | Moyen                 | DNSSEC, validation stricte des enregistrements |
-| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, filtrage des requêtes, répartition de charge |
+Échelle utilisée :
+- Probabilité : Faible, Moyenne, Élevée
+- Impact : Faible, Moyen, Élevé 
+- Niveau de risque : Faible, Moyen, Élevé 
 
-Serveur web
------------
+### Serveur DNS
 
-| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
-|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
-| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, WAF, répartition de charge |
-| Mauvais contrôle d'accès      | Faible      | Fort   | Moyen                 | Durcissement de la configuration Nginx, filtrage IP |
-| Faille cryptographique        | Faible      | Moyen  | Faible                | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
-| Attaque par injection SQL     | Moyenne     | Fort   | Élevé                 | Validation des entrées, requêtes paramétrées, limites de privilèges |
-| Scripting inter site (XSS)    | Moyenne     | Moyen  | Moyen                 | Validation des entrées, entêtes de sécurité, Content Security Policy |
-| Exécution de code arbitraire  | Moyenne     | Fort   | Élevé                 | Validation des entrées, limites d'upload, jail d'exécution |
+| Menace  | Probabilité | Impact | Niveau de risque | Contre-mesures |
+|---------|------------|--------|------------------|----------------|
+| ID spoofing | Faible | Élevé | Moyen | DNSSEC, restriction des transferts de zone |
+| Cache poisoning | Faible | Élevé | Moyen | DNSSEC, validation stricte des enregistrements |
+| Déni de service | Moyenne | Élevé | Élevé | Limitation du débit, filtrage des requêtes, répartition de charge |
 
-Serveur mail
-------------
+### Serveur Web
 
-| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
-|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
-| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, greylisting, répartition de charge |
-| Mauvais contrôle d'accès      | Faible      | Fort   | Moyen                 | Durcissement de la configuration, authentification forte |
-| Faille cryptographique        | Faible      | Fort   | Moyen                 | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
-| Faille de confidentialité     | Moyenne     | Fort   | Élevé                 | Chiffrement des données, contrôle d'accès strict |
-| Altération d'intégrité des données | Faible | Fort   | Moyen                 | Chiffrement, sommes de contrôle, sauvegardes régulières |
-| Compromission d'intégrité du serveur | Moyenne | Fort | Élevé              | Durcissement, mises à jour, contrôle d'intégrité |
-| Spam                          | Moyenne     | Moyen  | Moyen                 | Filtrage anti-spam, DKIM/SPF/DMARC, listes noires  |
+| Menace  | Probabilité | Impact | Niveau de risque | Contre-mesures |
+|---------|------------|--------|------------------|----------------|
+| Déni de service | Moyenne | Moyen | Moyen | Limitation du débit, WAF, répartition de charge |
+| Accès non autorisé | Moyenne | Élevé | Élevé | Durcissement de configuration, filtrage IP, authentification forte |
+| Failles cryptographiques | Faible | Moyen | Faible | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
+| Injection SQL | Élevée | Élevé | Élevé | Validation des entrées, requêtes paramétrées, principe de moindre privilège |
+| Cross-Site Scripting | Moyenne | Moyen | Moyen | Validation des entrées, headers de sécurité, Content-Security-Policy |
+| Exécution de code arbitraire | Moyenne | Élevé | Élevé | Validation des entrées, restriction d'upload, isolation d'exécution |
 
-Données et utilisateurs
------------------------
+### Serveur Mail
 
-| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
-|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
-| Vol ou destruction de données | Moyenne     | Fort   | Élevé                 | Chiffrement, sauvegardes, contrôle d'accès strict |
-| Violation de confidentialité des données utilisateurs | Moyenne | Fort | Élevé       | Chiffrement, anonymisation, minimisation des données, conformité RGPD |
+| Menace  | Probabilité | Impact | Niveau de risque | Contre-mesures |
+|---------|------------|--------|------------------|----------------|
+| Déni de service | Moyenne | Élevé | Élevé | Limitation du débit, greylisting, répartition de charge |
+| Accès non autorisé | Faible | Élevé | Moyen | Durcissement de configuration, authentification forte, chiffrement |
+| Failles cryptographiques | Faible | Élevé | Moyen | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
+| Fuite de données | Moyenne | Élevé | Élevé | Chiffrement des communications et des données, contrôle d'accès strict |
+| Perte d'intégrité des données | Faible | Élevé | Moyen | Chiffrement, signatures, sauvegardes régulières |
+| Compromission du serveur | Moyenne | Élevé | Élevé | Durcissement, mises à jour, surveillance d'intégrité |
+| Spam | Moyenne | Moyen | Moyen | Configuration anti-spam, authentification forte, surveillance |
+
+### Global
+
+| Menace  | Probabilité | Impact | Niveau de risque | Contre-mesures |
+|---------|------------|--------|------------------|----------------|
+| Vol ou destruction de données | Moyenne | Élevé | Élevé | Chiffrement, sauvegardes régulières, contrôle d'accès strict |
+| Violation de confidentialité des données utilisateurs | Moyenne | Élevé | Élevé | Chiffrement, minimisation des données, contrôles d'accès, conformité RGPD |
+
 
 
 # Contre-mesures
