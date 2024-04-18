@@ -50,6 +50,31 @@ Pour protéger ce bien, il est important de sécuriser notre serveur DNS (DNSSEC
 
 # Vulnérabilités et menaces
 
+- Probabilité : Faible (1), Moyenne (2), Élevée (3)
+- Impact : Limité (1), Significatif (2), Critique (3)
+- Criticité = Probabilité x Impact
+
+
+| ID | Composant | Menace | Vulnérabilité | Probabilité | Impact | Criticité |
+|----|-----------|--------|---------------|-------------|--------|-----------|
+| 01 | VPS  | Accès non autorisé | Mots de passe faibles, SSH ouvert | 2 | 3 | 6 |
+| 02 | Conteneurs | Élévation de privilèges | Mauvaise configuration des droits | 1 | 3 | 3 | 
+| 03 | `web` | Déni de service HTTP | Pas de limitation du nombre de requêtes | 2 | 2 | 4 |  
+| 04 | `php` | Injection SQL | Entrées utilisateur non filtrées | 3 | 3 | 9 |
+| 05 | `php` | Exécution de code arbitraire | Upload de fichier non restreint | 2 | 3 | 6 |
+| 06 | `db` | Accès non autorisé | Mots de passe faibles, connexions non chiffrées | 2 | 3 | 6 |
+| 07 | `dns` | Cache poisoning | Pas de validation des enregistrements | 1 | 2 | 2 |
+| 08 | `dns` | Usurpation de nom de domaine | Pas de DNSSEC  | 2 | 3 | 6 |
+| 09 | `mailserver` | Envoi de spam | Serveur en open relay | 2 | 2 | 4 | 
+| 10 | `mailserver` | Accès aux emails | Pas de chiffrement TLS des connexions | 1 | 3 | 3 |
+| 11 | Toutes les données | Vol ou destruction | Accès non autorisé, ransomware | 2 | 3 | 6 |
+| 12 | Données utilisateurs | Violation de confidentialité | Fuite de données, accès non autorisé | 2 | 3 | 6 |
+
+
+
+
+
+# Analyse des risques
 Serveur DNS
 -----------
 
@@ -93,21 +118,6 @@ Données et utilisateurs
 | Violation de confidentialité des données utilisateurs | Moyenne | Fort | Élevé       | Chiffrement, anonymisation, minimisation des données, conformité RGPD |
 
 
-
-
-# Analyse des risques
-Le processus d'évaluation des risques consiste à évaluer la probabilité et l'impact de chaque menace identifiée, afin de déterminer quelles contre-mesures doivent être prioritaires. Cette évaluation est ensuite synthétisée dans un tableau classant les risques en fonction de leur niveau, permettant ainsi de cibler les actions à entreprendre en priorité.
-| Menace                | Probabilité | Impact | Estimation du risque |
-| --------------------- | ----------- | ------ | --------------------- |
-| ID spoofing           | Faible      | Fort   | Moyen                 |
-| Cache Poisoning       | Faible      | Fort   | Moyen                 |
-| DDOS                   | Moyenne     | Fort   | Elevé                 |
-| Attaques brute force SSH | Moyenne  | Fort   | Fort                  |
-| Injections SQL        | Moyenne     | Faible | Moyen                 |
-| Cross-Site Scripting  | Faible      | Moyen  | Moyen                 |
-| Spam                  | Élevée      | Faible | Faible                |
-| Phishing              | Élevée      | Moyen  | Faible                |
-| Menace physique du serveur | Faible | Fort  | Moyen                |
 # Contre-mesures
 - ID spoofing : _Utilisation de DNSSEC_
 - Cache Poisoning : _Implémentation de DNSSEC_  
