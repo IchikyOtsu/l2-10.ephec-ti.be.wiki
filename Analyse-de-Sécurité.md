@@ -1,5 +1,18 @@
 # Schéma réseau - Analyse de sécurité
 ## Légende :
+Mail : 
+25 : SMTP
+143 : IMAP4
+465 : ESMTP
+587 : ESMTP
+993 : IMAP
+
+DNS : 
+53 : TCP, UDP
+
+WEB : 
+80 : HTTP
+443 : HTTPS
 
 
 
