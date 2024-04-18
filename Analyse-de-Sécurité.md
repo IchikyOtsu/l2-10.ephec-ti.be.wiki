@@ -30,7 +30,18 @@ Le serveur VPS lui-même, qui héberge l'ensemble des services. Une compromissio
 - Ports ouverts : 25 (SMTP), 143 (IMAP4), 465 (ESMTP), 587 (ESMTP TLS), 993 (IMAP4 TLS)
 - Pourquoi le protéger : ...
 # Vulnérabilités et menaces
-...
+| ID | Composant | Menace | Vulnérabilité | Probabilité | Impact |
+|----|-----------|--------|---------------|-------------|--------|
+| 01 | VPS  | Accès non autorisé | Mots de passe faibles, SSH ouvert | Moyenne | Critique |
+| 02 | Conteneurs | Élévation de privilèges | Mauvaise configuration des droits | Faible | Important |
+| 03 | web | Déni de service HTTP | Pas de limitation du nombre de requêtes | Moyenne | Important |
+| 04 | php | Injection SQL | Entrées utilisateur non filtrées | Élevée | Élevé |
+| 05 | php | Exécution de code arbitraire | Upload de fichier non restreint | Moyenne | Critique |
+| 06 | db | Accès non autorisé | Mots de passe par défaut, connexions non chiffrées | Faible | Critique |
+| 07 | dns | Cache poisoning | Pas de validation des enregistrements | Faible | Important |
+| 08 | dns | Usurpation de nom de domaine | Pas de DNSSEC  | Moyenne | Important |
+| 09 | mailserver | Envoi de spam | Serveur en open relay | Moyenne | Important | 
+| 10 | mailserver | Accès aux emails | Pas de chiffrement TLS des connexions | Faible | Critique |
 # Analyse des risques
 Le processus d'évaluation des risques consiste à évaluer la probabilité et l'impact de chaque menace identifiée, afin de déterminer quelles contre-mesures doivent être prioritaires. Cette évaluation est ensuite synthétisée dans un tableau classant les risques en fonction de leur niveau, permettant ainsi de cibler les actions à entreprendre en priorité.
 | Menace                | Probabilité | Impact | Estimation du risque |
