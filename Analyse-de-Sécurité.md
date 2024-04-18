@@ -1,16 +1,6 @@
 # Schéma réseau - Analyse de sécurité
 ## Légende :
-Notre infrastructure est hébergée sur un VPS chez OVH avec l'IP publique 54.37.15.108.
 
-Le VPS exécute Ubuntu 20.04 LTS et héberge plusieurs conteneurs Docker :
-
-    web : Serveur Nginx, ports 80 et 443 exposés
-    php : Application PHP, réseau interne avec web
-    db : Base de données MariaDB, réseau interne avec php
-    dns : Serveur Bind9, port 53 UDP/TCP exposé
-    mailserver : Serveur mail, ports SMTP (25, 465, 587) et IMAP (143, 993) exposés
-
-Les données persistentes sont stockées dans des volumes Docker dédiés.
 ...
 ## Schéma :
 ...
