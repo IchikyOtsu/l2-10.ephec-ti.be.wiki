@@ -131,7 +131,9 @@ Sur la base des vulnérabilités et menaces identifiées, nous avons évalué le
 - Spam : _Activation de SpamAssassin et configuration de DMARC_                 
 - Phishing : _Activation de SpamAssassin et configuration de DMARC_             
 - Menace physique du serveur : ...
-# Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+# Gestion des risques résiduels
 ...
-# Amélioration continue
+
+# Maintien dans le temps
 ...
