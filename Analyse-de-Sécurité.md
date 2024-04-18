@@ -1,7 +1,8 @@
 # Schéma réseau - Analyse de sécurité
 ## Légende :
 
-...
+![admin](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/a530e43f-c179-49a9-8d88-1b05ce6c549b)
+
 ## Schéma :
 ...
 # Identification des biens à sécuriser
