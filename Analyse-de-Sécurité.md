@@ -122,15 +122,13 @@ Sur la base des vulnérabilités et menaces identifiées, nous avons évalué le
 
 
 # Contre-mesures
-- ID spoofing : _Utilisation de DNSSEC_
-- Cache Poisoning : _Implémentation de DNSSEC_  
-- DDOS : _Mise en place d'un serveur de backup_      
-- Attaques brute force SSH : _Utilisation de mots de passe forts et de Fail2Ban_
-- Injections SQL : _Utilisation de pare-feu applicatif et requêtes paramétrées_   
-- Cross-Site Scripting : _Validation des données avant affichage_
-- Spam : _Activation de SpamAssassin et configuration de DMARC_                 
-- Phishing : _Activation de SpamAssassin et configuration de DMARC_             
-- Menace physique du serveur : ...
+- **ID spoofing** et **Cache Poisoning** : _Utilisation de DNSSEC_.
+- **DDOS** : _Mise en place d'un serveur de backup_.
+- **Attaques brute force SSH** : _Utilisation de mots de passe forts et de Fail2Ban_.
+- **Injections SQL** : _Utilisation de pare-feu applicatif et requêtes paramétrées_.
+- **Cross-Site Scripting** : _Validation des données avant affichage_.
+- **Spam** et **Phishing** : _Activation de SpamAssassin et configuration de DMARC_. SpamAssassin analyse les e-mails entrants en utilisant divers critères pour détecter et bloquer les messages non sollicités. Il vérifie également si les adresses du destinataire et du serveur d'envoi sont répertoriées dans des listes noires anti-spam et valide la conformité de l'e-mail avec les normes établies. De son côté, le DMARC (Domain-based Message Authentication, Reporting, and Conformance) est un protocole de sécurité des e-mails qui vérifie l'authenticité des expéditeurs en se basant sur les protocoles DNS, DKIM et SPF, et spécifie les actions à prendre en cas d'échec de la validation..            
+- **Menace physique du serveur** : _Accès protégé au local_.
 
 # Gestion des risques résiduels
 ...
