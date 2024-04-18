@@ -49,18 +49,52 @@ Notre nom de domaine `l2-10.ephec-ti.be` constitue notre identité sur Internet.
 Pour protéger ce bien, il est important de sécuriser notre serveur DNS (DNSSEC, restriction des transferts de zone...), mais aussi de protéger notre compte chez le registrar (authentification forte, surveillance des modifications...).
 
 # Vulnérabilités et menaces
-| ID | Composant | Menace | Vulnérabilité | Probabilité | Impact |
-|----|-----------|--------|---------------|-------------|--------|
-| 01 | VPS  | Accès non autorisé | Mots de passe faibles, SSH ouvert | Moyenne | Critique |
-| 02 | Conteneurs | Élévation de privilèges | Mauvaise configuration des droits | Faible | Important |
-| 03 | web | Déni de service HTTP | Pas de limitation du nombre de requêtes | Moyenne | Important |
-| 04 | php | Injection SQL | Entrées utilisateur non filtrées | Élevée | Élevé |
-| 05 | php | Exécution de code arbitraire | Upload de fichier non restreint | Moyenne | Critique |
-| 06 | db | Accès non autorisé | Mots de passe par défaut, connexions non chiffrées | Faible | Critique |
-| 07 | dns | Cache poisoning | Pas de validation des enregistrements | Faible | Important |
-| 08 | dns | Usurpation de nom de domaine | Pas de DNSSEC  | Moyenne | Important |
-| 09 | mailserver | Envoi de spam | Serveur en open relay | Moyenne | Important | 
-| 10 | mailserver | Accès aux emails | Pas de chiffrement TLS des connexions | Faible | Critique |
+
+Serveur DNS
+-----------
+
+| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
+|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
+| ID spoofing                   | Faible      | Fort   | Moyen                 | DNSSEC, restriction des transferts de zone |
+| Cache poisoning               | Faible      | Fort   | Moyen                 | DNSSEC, validation stricte des enregistrements |
+| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, filtrage des requêtes, répartition de charge |
+
+Serveur web
+-----------
+
+| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
+|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
+| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, WAF, répartition de charge |
+| Mauvais contrôle d'accès      | Faible      | Fort   | Moyen                 | Durcissement de la configuration Nginx, filtrage IP |
+| Faille cryptographique        | Faible      | Moyen  | Faible                | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
+| Attaque par injection SQL     | Moyenne     | Fort   | Élevé                 | Validation des entrées, requêtes paramétrées, limites de privilèges |
+| Scripting inter site (XSS)    | Moyenne     | Moyen  | Moyen                 | Validation des entrées, entêtes de sécurité, Content Security Policy |
+| Exécution de code arbitraire  | Moyenne     | Fort   | Élevé                 | Validation des entrées, limites d'upload, jail d'exécution |
+
+Serveur mail
+------------
+
+| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
+|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
+| DOS (Denial Of Service)       | Moyenne     | Fort   | Élevé                 | Limitation du débit, greylisting, répartition de charge |
+| Mauvais contrôle d'accès      | Faible      | Fort   | Moyen                 | Durcissement de la configuration, authentification forte |
+| Faille cryptographique        | Faible      | Fort   | Moyen                 | Utilisation de TLS 1.2+, chiffrement fort, mises à jour régulières |
+| Faille de confidentialité     | Moyenne     | Fort   | Élevé                 | Chiffrement des données, contrôle d'accès strict |
+| Altération d'intégrité des données | Faible | Fort   | Moyen                 | Chiffrement, sommes de contrôle, sauvegardes régulières |
+| Compromission d'intégrité du serveur | Moyenne | Fort | Élevé              | Durcissement, mises à jour, contrôle d'intégrité |
+| Spam                          | Moyenne     | Moyen  | Moyen                 | Filtrage anti-spam, DKIM/SPF/DMARC, listes noires  |
+
+Données et utilisateurs
+-----------------------
+
+| Menace                        | Probabilité | Impact | Estimation du risque | Contre-mesure                        |
+|-------------------------------|-------------|--------|-----------------------|--------------------------------------|
+| Vol ou destruction de données | Moyenne     | Fort   | Élevé                 | Chiffrement, sauvegardes, contrôle d'accès strict |
+| Violation de confidentialité des données utilisateurs | Moyenne | Fort | Élevé       | Chiffrement, anonymisation, minimisation des données, conformité RGPD |
+
+
+
+
 # Analyse des risques
 Le processus d'évaluation des risques consiste à évaluer la probabilité et l'impact de chaque menace identifiée, afin de déterminer quelles contre-mesures doivent être prioritaires. Cette évaluation est ensuite synthétisée dans un tableau classant les risques en fonction de leur niveau, permettant ainsi de cibler les actions à entreprendre en priorité.
 | Menace                | Probabilité | Impact | Estimation du risque |
