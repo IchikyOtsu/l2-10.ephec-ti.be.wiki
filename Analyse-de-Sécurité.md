@@ -134,7 +134,7 @@ Sur la base des vulnérabilités et menaces identifiées, nous avons évalué le
 
 Malgré la mise en place des contre-mesures détaillées précédemment, il subsistera toujours un certain niveau de risque résiduel, soit par choix (risques acceptés car trop coûteux à traiter par rapport à leur impact potentiel), soit par méconnaissance (risques non identifiés, comme des vulnérabilités zero-day).
 
-*   **Détection** :
+### Détection :
    
    *   Mise en place d'une solution de détection d'intrusion pour identifier les comportements suspects sur le réseau et les serveurs
        
@@ -144,7 +144,7 @@ Malgré la mise en place des contre-mesures détaillées précédemment, il subs
        
    *   Tests de détection réguliers (campagnes de phishing contrôlé, scan de vulnérabilités...) pour vérifier l'efficacité des contrôles
        
-*   **Réaction** :
+### Réaction :
    
    *   Formalisation d'un processus de gestion des incidents, de la détection à la clôture, avec des rôles et responsabilités clairement définis
        
@@ -152,7 +152,7 @@ Malgré la mise en place des contre-mesures détaillées précédemment, il subs
        
    *   Mise en place d'une communication de crise pour informer les parties prenantes en cas d'incident majeur
        
-*   **Récupération** :
+### Récupération :
    
    *   Définition d'un plan de continuité d'activité cybersécurité, avec identification des activités et données critiques
        
