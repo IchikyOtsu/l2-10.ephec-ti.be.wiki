@@ -130,8 +130,39 @@ Sur la base des vulnérabilités et menaces identifiées, nous avons évalué le
 - **Spam** et **Phishing** : _Activation de SpamAssassin et configuration de DMARC_. SpamAssassin analyse les e-mails entrants en utilisant divers critères pour détecter et bloquer les messages non sollicités. Il vérifie également si les adresses du destinataire et du serveur d'envoi sont répertoriées dans des listes noires anti-spam et valide la conformité de l'e-mail avec les normes établies. De son côté, le DMARC (Domain-based Message Authentication, Reporting, and Conformance) est un protocole de sécurité des e-mails qui vérifie l'authenticité des expéditeurs en se basant sur les protocoles DNS, DKIM et SPF, et spécifie les actions à prendre en cas d'échec de la validation..            
 - **Menace physique du serveur** : _Accès protégé au local_.
 
-# Gestion des risques résiduels
-...
+# Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+Malgré la mise en place des contre-mesures détaillées précédemment, il subsistera toujours un certain niveau de risque résiduel, soit par choix (risques acceptés car trop coûteux à traiter par rapport à leur impact potentiel), soit par méconnaissance (risques non identifiés, comme des vulnérabilités zero-day).
+
+*   **Détection** :
+   
+   *   Mise en place d'une solution de détection d'intrusion pour identifier les comportements suspects sur le réseau et les serveurs
+       
+   *   Monitoring continu des logs et corrélation des évènements de sécurité via une solution de SIEM
+       
+   *   Revue quotidienne des alertes de sécurité
+       
+   *   Tests de détection réguliers (campagnes de phishing contrôlé, scan de vulnérabilités...) pour vérifier l'efficacité des contrôles
+       
+*   **Réaction** :
+   
+   *   Formalisation d'un processus de gestion des incidents, de la détection à la clôture, avec des rôles et responsabilités clairement définis
+       
+   *   Développement de réponse pour les principaux scénarios d'attaque
+       
+   *   Mise en place d'une communication de crise pour informer les parties prenantes en cas d'incident majeur
+       
+*   **Récupération** :
+   
+   *   Définition d'un plan de continuité d'activité cybersécurité, avec identification des activités et données critiques
+       
+   *   Mise en place de sauvegardes régulières, avec une stratégie adaptée à chaque type de données (fréquence, rétention, externalisation...)
+       
+   *   Réplication synchrone des données critiques sur un site distant
+       
+   *   Tests de restauration réguliers des sauvegardes et des plans de continuité
+       
+   *   Définition du RTO et RPO pour chaque activité critique, et dimensionnement des solutions de backup en conséquence
 
 # Maintien dans le temps
 ...
