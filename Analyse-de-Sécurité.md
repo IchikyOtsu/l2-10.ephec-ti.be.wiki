@@ -178,3 +178,16 @@ Malgré la mise en place des contre-mesures détaillées précédemment, il subs
 
 # Maintien dans le temps
 Nous continuerons évidemment de mettre à jour ce wiki afin de rendre l'analyse de sécurité la plus optimale possible pour chaque bien à sécuriser. Les recherches sur les différentes contre-mesures devront servir à continuer la protection dans le temps.
+
+
+# Bibliographie
+•    A survey on security risk analysis methods: State of the art and research challenges (Amina Saadaoui, Nabil Ben Souayeh, Adel Bouhoula, 2020)
+•    Information security risk management: A systematic literature review (Mazlina Abdul Majid, Shuhaili Talib, 2018)
+•    Improving information security risk management (Samrat Chatterjee, Yuval Elovici, Michael Eling, 2020)
+•    A review of cyber security risk assessment methods for SCADA systems (Yulia Cherdantseva et al., 2016)
+
+•    Le blog de l'ANSSI : https://www.ssi.gouv.fr/actualite/category/blog/
+•    Le Portail de la sécurité informatique : https://www.securite-informatique.gouv.fr/
+•    Le blog du CERT Société Générale : https://cybersecu.org/
+•    Le blog Kaspersky sur la cybersécurité : https://www.kaspersky.fr/blog/category/cybersecurite-entreprise/
+•    Dark Reading, site d'actualité et d'analyse sur la cybersécurité : https://www.darkreading.com/
