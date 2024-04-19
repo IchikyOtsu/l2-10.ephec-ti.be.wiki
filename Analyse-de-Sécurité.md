@@ -177,4 +177,4 @@ Malgré la mise en place des contre-mesures détaillées précédemment, il subs
    *   Définition du RTO et RPO pour chaque activité critique, et dimensionnement des solutions de backup en conséquence
 
 # Maintien dans le temps
-...
+Nous continuerons évidemment de mettre à jour ce wiki afin de rendre l'analyse de sécurité la plus optimale possible pour chaque bien à sécuriser. Les recherches sur les différentes contre-mesures devront servir à continuer la protection dans le temps.
