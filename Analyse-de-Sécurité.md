@@ -18,6 +18,8 @@
 
 ## Schéma : 
 ![admin2](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/e19da3e7-87a5-4a4a-9a0f-8151f1e8e021)
+##Explication
+Lorsque quelqu'un veut se connecter au VPS, il doit le faire via SSH (un moyen d'envoyer des commandes à distance). Pour cela, il a besoin de l'adresse IP du VPS ainsi que de son numéro de port. Une fois dans le VPS, il passe par un pare-feu (sécurité) avant d'arriver dans la zone de Docker Engine. Pour trouver le serveur mail ou web, il adresse une requête au DNS qui va lui donner le chemin. Le lien entre le serveur mail et la base de données est le PHP et agit comme un pont entre les deux. C'est pour cela que celui-ci possède deux adresses IP, une venant du réseau web et l'autre du réseau de la base de données.
 # Identification des biens à sécuriser
 ### Le serveur VPS
 
