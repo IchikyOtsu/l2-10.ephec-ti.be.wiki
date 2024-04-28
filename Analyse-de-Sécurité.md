@@ -17,7 +17,7 @@
 
 
 ## Schéma : 
-![admin](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/a530e43f-c179-49a9-8d88-1b05ce6c549b)
+![admin2](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/e19da3e7-87a5-4a4a-9a0f-8151f1e8e021)
 # Identification des biens à sécuriser
 ### Le serveur VPS
 
