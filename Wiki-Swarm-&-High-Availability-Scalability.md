@@ -3,10 +3,9 @@ Vous trouverez ci-dessous les observations sous forme de checklist concernant le
 
 ## Woodytoys sur Swarm
 
-Après avoir initialisé notre docker swarm et joint les autres nœuds au swarm.
-![Capture d'écran 2024-05-12 205525](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/241caae3-1327-48b0-8928-7dfa1ddacee6)
+Après avoir initialisé notre docker swarm et joint les autres nœuds au swarm, nous avons déployé l'application WoodyToys sous forme d'un stack réunissant plusieurs services.
 
-Nous avons déployé l'application WoodyToys sous forme d'un stack réunissant plusieurs services.
+![Capture d'écran 2024-05-12 205525](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/241caae3-1327-48b0-8928-7dfa1ddacee6)
 
 Pour déployer l'application, nous avons utilisé la commande `docker stack deploy -c docker-compose.yml woodytoys` en spécifiant le fichier `docker-compose.yml` contenant la configuration de tous les services.
 
@@ -14,15 +13,62 @@ Nous avons déployé Woodytoys en même temps que le stack de notre projet en mo
 
 ![Capture d'écran 2024-05-12 210806](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/07fff81b-0e3a-4b6d-8e63-60ba3763de40)
 
+### Publication des ports
+
+Lors de la définition du service Nginx dans notre fichier `docker-compose.yml`, nous avons spécifié le mappage de port suivant :
+
+```yaml
+reverse:
+  image: ichiky/woody_rp:latest
+  ports:
+    - "5173:5173"
+  # ...
+```
+
+Ce mappage de port `"5173:5173"` soulève une question importante : sur quels VPS du cluster ce port est-il publié ? Est-il publié sur tous les VPS du cluster ou uniquement sur les VPS qui exécutent le service Nginx ?
+
+Par défaut, Docker Swarm publie le port sur tous les nœuds du cluster, même si le service n'est pas en cours d'exécution sur certains nœuds. Cela signifie que si nous accédons à n'importe quel nœud du cluster sur le port 5173, nous serons redirigés vers l'un des réplicas du service Nginx, quel que soit le nœud sur lequel il s'exécute réellement.
+
+Bien que cette approche offre une certaine flexibilité et facilité d'accès, elle peut également entraîner une utilisation inefficace des ressources et une exposition inutile des ports sur des nœuds qui n'exécutent pas le service concerné.
+
+Une approche alternative consiste à utiliser le mode "host" pour la publication des ports, ce qui limite la publication du port uniquement aux nœuds sur lesquels le service est en cours d'exécution. Cependant, cela peut rendre l'équilibrage de charge et la haute disponibilité plus complexes.
+
+Dans notre cas, nous avons choisi de conserver la publication des ports sur tous les nœuds du cluster pour des raisons de simplicité et de facilité d'accès.
+
+## Répartition de charge avec DNS round-robin
+
 Docker Swarm nous permet, via un point d'entrée, d'accéder à nos services même s'ils ne tournent pas sur notre VPS. Pour régler un éventuel problème de surcharge à ce point d'entrée et donc son indisponibilité, nous avons mis en place un DNS round-robin.
 
 ![Capture d'écran 2024-05-12 212019](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/883b8179-19eb-4864-8d7c-60f7ef55d797)
 
 En cas de défaillance d'un des nœuds, le DNS round-robin continuera à diriger les requêtes vers les autres nœuds disponibles, garantissant ainsi la continuité du service.
 
-## Scaler les éléments de la docker stack WoodyToys
-Nous avons ensuite "scaler" certains éléments de la docker stack WoodyToys. Pour se faire, nous avons déployé l'application sur plusieurs VPS avec Docker Swarm. Ce qui nous a permis de répartir la charge sur plusieurs réplicas et d'améliorer la disponibilité de l'application.
-Nous avons pu gérer une plus grande quantité de trafic et de données à l'aide de la Scalabilité horizontale en ajoutant des nœuds esclaves supplémentaires.
+### Gestion des services avec Docker Swarm
+
+Docker Swarm offre une multitude d'options pour gérer et manipuler les services déployés. Nous avons exploré quelques-unes de ces fonctionnalités pour mieux comprendre le comportement de notre application Woodytoys dans un environnement Swarm.
+
+#### Scalabilité des services
+
+Docker Swarm permet de facilement mettre à l'échelle les services en ajustant le nombre de réplicas. Nous avons utilisé la commande `docker service scale` pour modifier le nombre de réplicas d'un service spécifique :
+
+```bash
+docker service scale woodytoys_api=3
+```
+
+Cette commande met à l'échelle le service `woodytoys_api` en le répliquant sur 3 instances. Docker Swarm se charge automatiquement de distribuer les réplicas sur les différents nœuds du cluster.
+
+#### Mise à jour des services
+
+Nous avons également expérimenté la mise à jour des services en utilisant la commande `docker service update`. Par exemple, pour mettre à jour l'image d'un service :
+
+```bash
+docker service update --image ichiky/woody_api:latest woodytoys_api
+```
+
+Cette commande met à jour le service `woodytoys_api` en utilisant la dernière version de l'image `ichiky/woody_api`. Docker Swarm gère automatiquement le déploiement de la nouvelle version du service tout en assurant une interruption minimale.
+
+
+
 
 ## Répartition de la charge sur plusieurs replicas
 Grâce à Docker Swarm, nous avons pu répartir la charge de l'application sur plusieurs réplicas, ce qui a amélioré la disponibilité et la tolérance aux pannes de l'application.
