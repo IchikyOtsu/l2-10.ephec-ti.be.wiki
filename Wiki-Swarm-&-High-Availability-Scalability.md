@@ -2,17 +2,26 @@
 Vous trouverez ci-dessous les observations sous forme de checklist concernant les besoins de l'application WoodyToys. Nos analyses ainsi que nos conclusions pour les TPs 8 à 10 faciliteront la compréhension de nos réalisations lors de la séance de démonstration.
 
 ## L'application fictive WoodyToys est déployée dans une stack Docker
-Lors du TP 09, l'application WoodyToys a été déployée sur un VPS en utilisant Docker Compose, puis sur plusieurs VPS avec Docker Swarm. Cependant, nous avons effectivement observé des problèmes de latence, même après le déploiement sur plusieurs VPS avec Swarm. Cela a été attribué à des performances individuellement lentes des services, malgré la répartition sur plusieurs VPS.
+Lors du TP 09, l'application WoodyToys a été déployée sur un VPS en utilisant Docker Compose, puis sur plusieurs VPS avec Docker Swarm.
+La commande `docker stack deploy -c docker-compose.yml <STACK_NAME>` nous a permis de déployer une stack à partir d'un docker-compose.yml classique.
+Cependant, nous avons effectivement observé des problèmes de latence, même après le déploiement sur plusieurs VPS avec Swarm. Cela a été attribué à des performances individuellement lentes des services, malgré la répartition sur plusieurs VPS.
 
 ## Scaler les éléments de la docker stack WoodyToys
-Nous avons ensuite scaler certains éléments de la docker stack WoodyToys. Pour se faire, nous avons déployé l'application sur plusieurs VPS avec Docker Swarm. Ce qui nous a permis de répartir la charge sur plusieurs réplicas et d'améliorer la disponibilité de l'application.
-
+Nous avons ensuite "scaler" certains éléments de la docker stack WoodyToys. Pour se faire, nous avons déployé l'application sur plusieurs VPS avec Docker Swarm. Ce qui nous a permis de répartir la charge sur plusieurs réplicas et d'améliorer la disponibilité de l'application.
+Nous avons pu gérer une plus grande quantité de trafic et de données à l'aide de la Scalabilité horizontale en ajoutant des nœuds esclaves supplémentaires.
 
 ## Répartition de la charge sur plusieurs replicas
 Grâce à Docker Swarm, nous avons pu répartir la charge de l'application sur plusieurs réplicas, ce qui a amélioré la disponibilité et la tolérance aux pannes de l'application.
 
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/7dbaa2a9-416b-41c7-8b74-53b09db35216)
+
+
 ## Mise en place d'une cache Redis en mode "cache aside" dans l'application
 Cette étape nous a permis d'évaluer et d'expliquer le gain potentiel de performances en montrant une réduction significative du temps de réponse après avoir introduit la cache Redis.
+
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/e5d15217-6221-4680-9a57-354821e10fff)
+
+Le principe d'ajouter une cache nous permet d'augmenter la rapidité des réponses. Redis garde en mémoire la dernière demande pendant une durée limité, facilitant ainsi le renvoie de l'information au cas où nous la redemandions.
 
 ## Mise en place du CDN
 Pour améliorer la diffusion du contenu de l'application WoodyToys, la mise en place d'un CDN était nécessaire. Cela nous a permis d'observer la livraison plus rapide de contenu sur Internet en utilisant des serveurs répartis géographiquement.
@@ -20,6 +29,10 @@ Pour améliorer la diffusion du contenu de l'application WoodyToys, la mise en p
 Pour le CDN, nous avons utilisé GCORE, qui nous a notamment permis d'obtenir un CNAME, Resource Recorde que nous ajoutons directement dans le fichier de zone DNS afin que chaque requête pour notre domaine cdn soit rediriger par GCORE vers le serveur le plus approprié :
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/90665eff-34fe-455f-9093-cd560fea9e2e)
+
+GCORE nous permet également de gérer l'image de fond grâce au CDN :
+
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/3efc54c9-e140-4193-ad09-c028939af709)
 
 ## Découpe de l'application en microservices.
 Nous avons commencé le TP 10 par la découpe de l'application en microservices afin de créer une architecture modulaire et évolutive. Cela nous a permis de mieux gérer la complexité de l'application et d'améliorer sa résilience aux pannes.
