@@ -5,7 +5,8 @@
 ## Analyse des symptômes
 
 - premier problème : impossible de rejoindre le swarm de Brice, les logs nous indique un time out
-- deuxième problème : les services ne séparent pas équitablement entre les VPS
+- deuxième problème : les services ne séparent pas équitablement entre les VPS, on l'a découvert grâce à la commande docker ps.
+Celle-ci nous a montré que les services étaient lancés exclusivement sur le VPS de Brice (sauf le DNS).
 
 ## identification et explication du problème
 
