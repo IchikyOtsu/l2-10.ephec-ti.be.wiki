@@ -68,14 +68,72 @@ docker service update --image ichiky/woody_api:latest woodytoys_api
 Cette commande met à jour le service `woodytoys_api` en utilisant la dernière version de l'image `ichiky/woody_api`. Docker Swarm gère automatiquement le déploiement de la nouvelle version du service tout en assurant une interruption minimale.
 
 
+## Utilisation de la stratégie "Cache-Aside" dans Woodytoys
 
+Dans notre application Woodytoys, nous avons implémenté la stratégie de cache "Cache-Aside" pour améliorer les performances et réduire la charge sur la base de données. La stratégie "Cache-Aside" consiste à utiliser un cache en plus de la base de données pour stocker les données fréquemment accédées.
 
-## Mise en place d'une cache Redis en mode "cache aside" dans l'application
-Cette étape nous a permis d'évaluer et d'expliquer le gain potentiel de performances en montrant une réduction significative du temps de réponse après avoir introduit la cache Redis.
+### Exemple : Récupération du dernier produit
+
+Dans le fichier `main.py`, nous avons un exemple concret de l'utilisation de la stratégie "Cache-Aside" pour la récupération du dernier produit. Voici le code pertinent :
+
+```python
+@app.route('/api/products/last', methods=['GET'])
+def get_last_product():
+    # Essayer de récupérer les données depuis le cache
+    cached_data = redis_client.get('last_product_cache')
+    if cached_data:
+        return cached_data
+
+    # Si pas en cache, récupérer depuis la DB
+    last_product = woody.get_last_product() # note: it's a very slow db query
+
+    # Mettre en cache les données pour 60 secondes
+    redis_client.setex('last_product_cache', 60, json.dumps(f'db: {datetime.now()} - {last_product}'))
+
+    return f'db: {datetime.now()} - {last_product}'
+```
+
+Dans cet exemple, lorsqu'une requête est effectuée pour obtenir le dernier produit, nous suivons les étapes suivantes :
+
+1. Nous essayons d'abord de récupérer les données depuis le cache Redis en utilisant la clé `'last_product_cache'`. Si les données sont présentes dans le cache, nous les retournons directement sans interroger la base de données.
+
+2. Si les données ne sont pas présentes dans le cache (cache miss), nous effectuons une requête à la base de données pour récupérer le dernier produit en appelant la fonction `woody.get_last_product()`. Cette requête est considérée comme lente.
+
+3. Après avoir récupéré le dernier produit depuis la base de données, nous le stockons dans le cache Redis avec une expiration de 60 secondes en utilisant la méthode `setex()`. Cela permet de mettre en cache les données pour les requêtes ultérieures.
+
+4. Enfin, nous retournons le dernier produit récupéré.
+
+### Avantages de la stratégie "Cache-Aside"
+
+L'utilisation de la stratégie "Cache-Aside" présente plusieurs avantages :
+
+1. **Réduction de la charge sur la base de données** : En mettant en cache les données fréquemment accédées, nous réduisons le nombre de requêtes directes à la base de données, ce qui allège la charge sur celle-ci.
+
+2. **Amélioration des temps de réponse** : Lorsque les données sont présentes dans le cache, nous pouvons les récupérer rapidement sans avoir à interroger la base de données, ce qui améliore considérablement les temps de réponse de l'application.
+
+3. **Évolutivité et performance** : En répartissant la charge entre le cache et la base de données, nous pouvons gérer un plus grand nombre de requêtes simultanées et améliorer les performances globales de l'application.
+
+### Gestion du cache
+
+Il est important de noter que la gestion du cache nécessite une attention particulière. Dans notre exemple, nous avons défini une expiration de 60 secondes pour les données en cache. Cela signifie que les données seront rafraîchies depuis la base de données après ce délai.
+
+Il est essentiel de choisir une durée d'expiration appropriée en fonction de la fréquence de mise à jour des données et des besoins de l'application. Une durée trop courte entraînera des accès fréquents à la base de données, tandis qu'une durée trop longue risque de servir des données obsolètes.
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/f7a53412-6e30-4ee5-a608-221f6f9dbd9c)
 
-Le principe d'ajouter une cache nous permet d'augmenter la rapidité des réponses. Redis garde en mémoire la dernière demande pendant une durée limité, facilitant ainsi le renvoie de l'information au cas où nous la redemandions.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Mise en place du CDN
 Pour améliorer la diffusion du contenu de l'application WoodyToys, la mise en place d'un CDN était nécessaire. Cela nous a permis d'observer la livraison plus rapide de contenu sur Internet en utilisant des serveurs répartis géographiquement.
