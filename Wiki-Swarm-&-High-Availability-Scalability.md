@@ -162,7 +162,61 @@ L'utilisation du CDN a eu un impact significatif sur les performances de notre a
    - En déléguant la distribution des ressources statiques au CDN, nous avons réduit la charge sur notre serveur principal.
    - Cela a permis d'améliorer la scalabilité et la disponibilité de notre application.
 
+# Réplication de base de données de type "read-write"
 
+Pour gérer les limitations de performances introduites par la base de données dans notre application Woodytoys, nous avons mis en place une réplication de base de données de type "read-write".
+
+## Principe
+
+La réplication "read-write" consiste à avoir une base de données principale (master) qui gère les opérations d'écriture, et une ou plusieurs bases de données secondaires (slaves) qui répliquent les données du master et gèrent les opérations de lecture.
+
+Dans notre cas, nous avons configuré une base de données master (`master_db`) pour les opérations d'écriture et une base de données slave (`slave_db`) pour les opérations de lecture.
+
+## Mise en place
+
+Voici comment nous avons intégré la réplication "read-write" dans notre application Woodytoys :
+
+1. Configuration des bases de données master et slave dans le fichier `docker-compose.yml`.
+
+2. Modification des fonctions de connexion à la base de données dans le fichier `woody.py` :
+   - `write_connect()` pour établir une connexion à la base de données master.
+   - `read_connect()` pour établir une connexion à la base de données slave.
+
+3. Utilisation des fonctions de connexion appropriées dans les différentes fonctions de l'API :
+   - `add_product()` et `save_order()` utilisent `write_connect()` pour les opérations d'écriture.
+   - `get_last_product()` et `get_order()` utilisent `read_connect()` pour les opérations de lecture.
+
+## Avantages
+
+La réplication "read-write" offre plusieurs avantages :
+
+1. Répartition de la charge : Les opérations de lecture sont gérées par le slave, ce qui permet de soulager le master et d'améliorer les performances globales.
+
+2. Haute disponibilité : En cas de panne du master, le slave peut prendre le relais pour assurer la continuité du service.
+
+3. Scalabilité : Il est possible d'ajouter plusieurs slaves pour gérer une charge de lecture plus importante.
+
+## Exemple concret
+
+Prenons l'exemple de la fonction `get_last_product()` dans le fichier `woody.py` :
+
+```python
+def get_last_product():
+    mydb, mycursor = read_connect()
+    mycursor.execute("LOCK TABLES product READ;")
+    mycursor.execute("SELECT name, sleep(15) FROM product ORDER BY id DESC LIMIT 1;")
+    last_product = mycursor.fetchone()
+    mycursor.execute("select count(*) from product;")
+    product_count = mycursor.fetchone()
+    mycursor.execute("UNLOCK TABLES;")
+    mycursor.close()
+    mydb.close()
+    if last_product is None or product_count is None:
+        return "No product found"
+    return f'{product_count[0]} products (last={last_product[0]})'
+```
+
+Cette fonction effectue une opération de lecture en utilisant la connexion à la base de données slave établie par `read_connect()`. Ainsi, la charge de lecture est répartie sur le slave, permettant de soulager le master et d'améliorer les performances.
 
 
 
