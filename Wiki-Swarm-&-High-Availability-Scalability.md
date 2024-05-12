@@ -151,7 +151,8 @@ L'utilisation du CDN a eu un impact significatif sur les performances de notre a
    - Avant l'utilisation du CDN, le temps de chargement d'une page pouvait atteindre plus de 4 à 5 secondes.
    - Après la mise en place du CDN, le temps de chargement a été réduit à moins d'une seconde.
 
-![Capture d'écran 2024-05-12 220314](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/db432c3a-f506-46d2-a5dc-b5aa73f3e4fc)
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/5bfc32c9-c204-4195-aed6-4edba5fcf7c7)
+
 
 2. Distribution efficace des ressources statiques :
    - Le CDN a permis de distribuer les ressources statiques, telles que les images, à partir de serveurs proches des utilisateurs.
