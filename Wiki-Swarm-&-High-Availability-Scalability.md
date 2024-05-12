@@ -35,7 +35,7 @@ Une approche alternative consiste à utiliser le mode "host" pour la publication
 
 Dans notre cas, nous avons choisi de conserver la publication des ports sur tous les nœuds du cluster pour des raisons de simplicité et de facilité d'accès.
 
-## Répartition de charge avec DNS round-robin
+### Répartition de charge avec DNS round-robin
 
 Docker Swarm nous permet, via un point d'entrée, d'accéder à nos services même s'ils ne tournent pas sur notre VPS. Pour régler un éventuel problème de surcharge à ce point d'entrée et donc son indisponibilité, nous avons mis en place un DNS round-robin.
 
