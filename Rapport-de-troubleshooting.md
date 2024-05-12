@@ -37,7 +37,7 @@ Celle-ci nous a montré que les services étaient lancés exclusivement sur le V
 
 ## identification et explication du problème
 
-- deuxième problème : Nos volumes n'avaient pas la même adresse absolue dans tout les VPS, ils manquaient donc de ressources pour se lancer normalement (sauf le DNS qui se suffit à lui-même)
+- deuxième problème : Nos volumes n'avaient pas la même adresse absolue dans tout les VPS, ils manquaient donc de ressources pour se lancer normalement. Comme le DNS n'a pas besoin de volume pour fonctionner, il se lançait malgré tout.
 
 ## Correction du problème et validation de la solution
 
