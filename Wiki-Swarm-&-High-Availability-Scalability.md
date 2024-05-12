@@ -1,7 +1,7 @@
-## Introduction
+# Introduction
 Vous trouverez ci-dessous les observations sous forme de checklist concernant les besoins de l'application WoodyToys. Nos analyses ainsi que nos conclusions pour les TPs 8 à 10 faciliteront la compréhension de nos réalisations lors de la séance de démonstration.
 
-## Woodytoys sur Swarm
+# Woodytoys sur Swarm
 
 Après avoir initialisé notre docker swarm et joint les autres nœuds au swarm, nous avons déployé l'application WoodyToys sous forme d'un stack réunissant plusieurs services.
 
