@@ -1,5 +1,5 @@
 # Introduction
-Vous trouverez ci-dessous les observations sous forme de checklist concernant les besoins de l'application WoodyToys. Nos analyses ainsi que nos conclusions pour les TPs 8 à 10 faciliteront la compréhension de nos réalisations lors de la séance de démonstration.
+Ce rapport présente les démarches entreprises lors des TP 8 à 10, qui avaient pour objectif de déployer l'application Woodytoys sur une infrastructure Docker Swarm et d'optimiser ses performances. Nous détaillerons les observations effectuées, les problèmes rencontrés et les solutions mises en place. Ces informations vous permettront de mieux appréhender le travail réalisé et les résultats obtenus lors de la séance de démonstration.
 
 # Woodytoys sur Swarm
 
