@@ -19,6 +19,8 @@
 
 - premier problème : nous avons modifié le firewall pour nous permettre d'entrer et nous avons dû ouvrir certains ports sur les deux VPS. Après cela nous avons pu rejoindre le swarm.
 
+![commandes](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/ad933d1e-e389-45ab-96da-5115916cc9f0)
+
 # Deuxième Problème
 
 ## Identification des outils permettant la collecte des symptômes
