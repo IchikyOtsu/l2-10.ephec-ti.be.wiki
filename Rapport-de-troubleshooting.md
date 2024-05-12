@@ -8,6 +8,9 @@
 
 - premier problème : impossible de rejoindre le swarm du vps principal (54.37.15.108), les logs nous indiquent un time out.
 
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/1917be47-4bc7-45b5-98ef-674e8764bf1b)
+
+
 
 ## identification et explication du problème
 
