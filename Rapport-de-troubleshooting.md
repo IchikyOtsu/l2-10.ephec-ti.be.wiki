@@ -24,7 +24,7 @@ Celle-ci nous a montré que les services étaient lancés exclusivement sur le V
 ## identification et explication du problème
 
 - premier problème : les pare-feux de brice nous empêchait de rejoindre son VPS
-- deuxième problème : Nos Volumes n'avaient pas la même adresse relative ("absolue") dans tout les VPS
+- deuxième problème : Nos volumes n'avaient pas la même adresse relative ("absolue") dans tout les VPS, ils manquaient donc de ressource pour se lancer normalement (sauf le DNS qui se suffit à lui-même)
 
 ## Correction du problème et validation de la solution
 
