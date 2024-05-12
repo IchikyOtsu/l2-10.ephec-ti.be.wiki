@@ -137,7 +137,7 @@ Il est essentiel de choisir une durée d'expiration appropriée en fonction de l
 
 
 
-## Mise en place du CDN
+# Mise en place du CDN
 Pour améliorer la diffusion du contenu de l'application WoodyToys, la mise en place d'un CDN était nécessaire. Cela nous a permis d'observer la livraison plus rapide de contenu sur Internet en utilisant des serveurs répartis géographiquement.
 
 Pour le CDN, nous avons utilisé GCORE, qui nous a notamment permis d'obtenir un CNAME, Resource Recorde que nous ajoutons directement dans le fichier de zone DNS afin que chaque requête pour notre domaine cdn soit rediriger par GCORE vers le serveur le plus approprié :
@@ -148,11 +148,11 @@ GCORE nous permet également de gérer l'image de fond grâce au CDN :
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/3efc54c9-e140-4193-ad09-c028939af709)
 
-## Découpe de l'application en microservices.
+# Découpe de l'application en microservices.
 Nous avons commencé le TP 10 par la découpe de l'application en microservices afin de créer une architecture modulaire et évolutive. Cela nous a permis de mieux gérer la complexité de l'application et d'améliorer sa résilience aux pannes.
 
-## Mise en place d'un message broker.
+# Mise en place d'un message broker.
 Pour faciliter la communication entre les différents composants de l'application, l'étape suivante était la mise en place d'un message broker, en l'occurrence RabbitMQ. Cela nous a permis de créer une architecture plus déconnectée et modulaire, favorisant ainsi l'évolutivité et la résilience de l'application.
 
-## Limitation du nombre de requêtes pour l'API gateway
+# Limitation du nombre de requêtes pour l'API gateway
 En instaurant un système de "rate limiting" au niveau de la passerelle API, nous avons maintenant la capacité de réguler le flux des requêtes entrantes vers les services backend. Cela garantit une répartition équilibrée des ressources et renforce la protection contre d'éventuels abus.
