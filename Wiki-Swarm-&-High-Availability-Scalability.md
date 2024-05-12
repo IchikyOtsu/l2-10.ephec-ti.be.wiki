@@ -1,6 +1,8 @@
 # Introduction
 Ce rapport présente les démarches entreprises lors des TP 8 à 10, qui avaient pour objectif de déployer l'application Woodytoys sur une infrastructure Docker Swarm et d'optimiser ses performances. Nous détaillerons les observations effectuées, les problèmes rencontrés et les solutions mises en place. Ces informations vous permettront de mieux appréhender le travail réalisé et les résultats obtenus lors de la séance de démonstration.
 
+# Lien utile : 
+-  [Repo Woodytoys](https://github.com/IchikyOtsu/woodytoys)
 # Woodytoys sur Swarm
 
 Après avoir initialisé notre docker swarm et joint les autres nœuds au swarm, nous avons déployé l'application WoodyToys sous forme d'un stack réunissant plusieurs services.
