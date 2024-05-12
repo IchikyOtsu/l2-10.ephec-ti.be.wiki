@@ -1,10 +1,24 @@
 ## Introduction
 Vous trouverez ci-dessous les observations sous forme de checklist concernant les besoins de l'application WoodyToys. Nos analyses ainsi que nos conclusions pour les TPs 8 à 10 faciliteront la compréhension de nos réalisations lors de la séance de démonstration.
 
-## L'application fictive WoodyToys est déployée dans une stack Docker
-Lors du TP 09, l'application WoodyToys a été déployée sur un VPS en utilisant Docker Compose, puis sur plusieurs VPS avec Docker Swarm.
-La commande `docker stack deploy -c docker-compose.yml <STACK_NAME>` nous a permis de déployer une stack à partir d'un docker-compose.yml classique.
-Cependant, nous avons effectivement observé des problèmes de latence, même après le déploiement sur plusieurs VPS avec Swarm. Cela a été attribué à des performances individuellement lentes des services, malgré la répartition sur plusieurs VPS.
+## Woodytoys sur Swarm
+
+Après avoir initialisé notre docker swarm et joint les autres nœuds au swarm.
+![Capture d'écran 2024-05-12 205525](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/241caae3-1327-48b0-8928-7dfa1ddacee6)
+
+Nous avons déployé l'application WoodyToys sous forme d'un stack réunissant plusieurs services.
+
+Pour déployer l'application, nous avons utilisé la commande `docker stack deploy -c docker-compose.yml woodytoys` en spécifiant le fichier `docker-compose.yml` contenant la configuration de tous les services.
+
+Nous avons déployé Woodytoys en même temps que le stack de notre projet en modifiant quelques ports pour qu'ils soient tous deux compatibles. Nous avons attribué un DNS à Woodytoys pour pouvoir y accéder rapidement via [ce lien](https://dev.l2-10.ephec-ti.be) en HTTPS.
+
+![Capture d'écran 2024-05-12 210806](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/07fff81b-0e3a-4b6d-8e63-60ba3763de40)
+
+Docker Swarm nous permet, via un point d'entrée, d'accéder à nos services même s'ils ne tournent pas sur notre VPS. Pour régler un éventuel problème de surcharge à ce point d'entrée et donc son indisponibilité, nous avons mis en place un DNS round-robin.
+
+![Capture d'écran 2024-05-12 212019](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/883b8179-19eb-4864-8d7c-60f7ef55d797)
+
+En cas de défaillance d'un des nœuds, le DNS round-robin continuera à diriger les requêtes vers les autres nœuds disponibles, garantissant ainsi la continuité du service.
 
 ## Scaler les éléments de la docker stack WoodyToys
 Nous avons ensuite "scaler" certains éléments de la docker stack WoodyToys. Pour se faire, nous avons déployé l'application sur plusieurs VPS avec Docker Swarm. Ce qui nous a permis de répartir la charge sur plusieurs réplicas et d'améliorer la disponibilité de l'application.
