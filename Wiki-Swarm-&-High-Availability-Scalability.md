@@ -70,6 +70,8 @@ Cette commande met à jour le service `woodytoys_api` en utilisant la dernière 
 
 ## Utilisation de la stratégie "Cache-Aside" dans Woodytoys
 
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/f7a53412-6e30-4ee5-a608-221f6f9dbd9c)
+
 Dans notre application Woodytoys, nous avons implémenté la stratégie de cache "Cache-Aside" pour améliorer les performances et réduire la charge sur la base de données. La stratégie "Cache-Aside" consiste à utiliser un cache en plus de la base de données pour stocker les données fréquemment accédées.
 
 ### Exemple : Récupération du dernier produit
@@ -119,7 +121,7 @@ Il est important de noter que la gestion du cache nécessite une attention parti
 
 Il est essentiel de choisir une durée d'expiration appropriée en fonction de la fréquence de mise à jour des données et des besoins de l'application. Une durée trop courte entraînera des accès fréquents à la base de données, tandis qu'une durée trop longue risque de servir des données obsolètes.
 
-![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/f7a53412-6e30-4ee5-a608-221f6f9dbd9c)
+
 
 
 
