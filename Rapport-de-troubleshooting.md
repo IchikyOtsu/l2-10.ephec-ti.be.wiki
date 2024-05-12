@@ -1,18 +1,18 @@
 ## Identification des outils permettant la collecte des symptômes
-log
-docker ps
-docker service ls
+- log
+- docker ps
+- docker service ls
 ## Analyse des symptômes
 
-premier problème : impossible de rejoindre le swarm de Brice
-deuxième problème : les services ne séparent pas équitablement entre les VPS
+- premier problème : impossible de rejoindre le swarm de Brice, les logs nous indique un time out
+- deuxième problème : les services ne séparent pas équitablement entre les VPS
 
 ## identification et explication du problème
 
-premier problème : les pare-feux de brice nous empêchait de rejoindre son VPS
-deuxième problème : Nos Volumes n'avaient pas la même adresse relative ("absolue") dans tout les VPS
+- premier problème : les pare-feux de brice nous empêchait de rejoindre son VPS
+- deuxième problème : Nos Volumes n'avaient pas la même adresse relative ("absolue") dans tout les VPS
 
 ## Correction du problème et validation de la solution
 
-premier problème : Brice nous laisse entrer
-deuxième problème : Nous avons tous déplacé notre dossier au même endroit 
+- premier problème : Brice nous laisse entrer
+- deuxième problème : Nous avons tous déplacé notre dossier au même endroit 
