@@ -148,7 +148,7 @@ Pour intégrer GCore à notre application Woodytoys, nous avons suivi les étape
 L'utilisation du CDN a eu un impact significatif sur les performances de notre application Woodytoys. Voici quelques observations :
 
 1. Réduction du temps de chargement des pages :
-   - Avant l'utilisation du CDN, le temps de chargement d'une page pouvait atteindre plus de 4 à 5 secondes.
+   - Avant l'utilisation du CDN, le temps de chargement d'une page pouvait atteindre quelques secondes.
    - Après la mise en place du CDN, le temps de chargement a été réduit à moins d'une seconde.
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/5bfc32c9-c204-4195-aed6-4edba5fcf7c7)
