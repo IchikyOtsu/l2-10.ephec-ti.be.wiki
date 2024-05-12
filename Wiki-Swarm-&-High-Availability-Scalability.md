@@ -19,7 +19,7 @@ Grâce à Docker Swarm, nous avons pu répartir la charge de l'application sur p
 ## Mise en place d'une cache Redis en mode "cache aside" dans l'application
 Cette étape nous a permis d'évaluer et d'expliquer le gain potentiel de performances en montrant une réduction significative du temps de réponse après avoir introduit la cache Redis.
 
-![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/e5d15217-6221-4680-9a57-354821e10fff)
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/f7a53412-6e30-4ee5-a608-221f6f9dbd9c)
 
 Le principe d'ajouter une cache nous permet d'augmenter la rapidité des réponses. Redis garde en mémoire la dernière demande pendant une durée limité, facilitant ainsi le renvoie de l'information au cas où nous la redemandions.
 
@@ -41,4 +41,4 @@ Nous avons commencé le TP 10 par la découpe de l'application en microservices 
 Pour faciliter la communication entre les différents composants de l'application, l'étape suivante était la mise en place d'un message broker, en l'occurrence RabbitMQ. Cela nous a permis de créer une architecture plus déconnectée et modulaire, favorisant ainsi l'évolutivité et la résilience de l'application.
 
 ## Limitation du nombre de requêtes pour l'API gateway
-En mettant en place un mécanisme de "rate limiting" au niveau de l'API gateway, nous pouvons désormais contrôler le débit des requêtes entrantes vers les services backend, assurant ainsi une utilisation équilibrée des ressources et une meilleure protection contre les abus potentiels.
+En instaurant un système de "rate limiting" au niveau de la passerelle API, nous avons maintenant la capacité de réguler le flux des requêtes entrantes vers les services backend. Cela garantit une répartition équilibrée des ressources et renforce la protection contre d'éventuels abus.
