@@ -6,17 +6,17 @@
 
 ## Analyse des symptômes
 
-- premier problème : impossible de rejoindre le swarm de Brice, les logs nous indique un time out.
+- premier problème : impossible de rejoindre le swarm du vps principal (54.37.15.108), les logs nous indiquent un time out.
 
 
 ## identification et explication du problème
 
-- premier problème : Nous nous sommes demandés plusieurs fois si la configuration du swar était mauvaise ou incomplète mais cela marchait parfaitement chez Brice. Nous avons également vérifié la commande pour join ("pas de problème"). Les logs nous on ensuite aiguillé sur la possibilité que se soit le VPS de Brice qui ne nous laissait pas entrer. Et Bingo !!! On avait oublié les par-feux.
+- premier problème : Nous nous sommes demandés plusieurs fois si la configuration du swarm était mauvaise ou incomplète mais cela marchait parfaitement pour le VPS principal. Nous avons également vérifié la commande pour join ("pas de problème"). Les logs nous ont ensuite aiguillé sur la possibilité que ce soit le VPS principal qui ne laissait pas entrer les deux autres VPS. Le problème étant que le firewall n'était pas encore bien configuré, nous bloquant ainsi l'accès.
 
 
 ## Correction du problème et validation de la solution
 
-- premier problème : Brice a modifié son par-feu pour nous permettre d'entrer et nous avons dû ouvrir certains ports. Après cela nous pu rejoindre la swarm.
+- premier problème : nous avons modifié le firewall pour nous permettre d'entrer et nous avons dû ouvrir certains ports sur les deux VPS. Après cela nous avons pu rejoindre le swarm.
 
 # Deuxième Problème
 
@@ -33,12 +33,12 @@
 ## Analyse des symptômes
 
 - deuxième problème : les services ne séparent pas équitablement entre les VPS, on l'a découvert grâce à la commande docker ps.
-Celle-ci nous a montré que les services étaient lancés exclusivement sur le VPS de Brice (sauf le DNS). 
+Celle-ci nous a montré que les services étaient lancés exclusivement sur le VPS principal (sauf le DNS). 
 
 ## identification et explication du problème
 
-- deuxième problème : Nos volumes n'avaient pas la même adresse absolue dans tout les VPS, ils manquaient donc de ressource pour se lancer normalement (sauf le DNS qui se suffit à lui-même)
+- deuxième problème : Nos volumes n'avaient pas la même adresse absolue dans tout les VPS, ils manquaient donc de ressources pour se lancer normalement (sauf le DNS qui se suffit à lui-même)
 
 ## Correction du problème et validation de la solution
 
-- deuxième problème : Nous avons tous déplacé notre dossier au même endroit et tout c'est bien passé. Les services ont été séprarés équitablement entre nos trois VPS
+- deuxième problème : Nous avons tous déplacé notre dossier au même endroit et tout s'est bien passé. Les services ont été séparés équitablement entre nos trois VPS.
