@@ -70,12 +70,6 @@ Cette commande met à jour le service `woodytoys_api` en utilisant la dernière 
 
 
 
-## Répartition de la charge sur plusieurs replicas
-Grâce à Docker Swarm, nous avons pu répartir la charge de l'application sur plusieurs réplicas, ce qui a amélioré la disponibilité et la tolérance aux pannes de l'application.
-
-![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/7dbaa2a9-416b-41c7-8b74-53b09db35216)
-
-
 ## Mise en place d'une cache Redis en mode "cache aside" dans l'application
 Cette étape nous a permis d'évaluer et d'expliquer le gain potentiel de performances en montrant une réduction significative du temps de réponse après avoir introduit la cache Redis.
 
