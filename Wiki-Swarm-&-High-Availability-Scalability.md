@@ -219,17 +219,95 @@ def get_last_product():
 Cette fonction effectue une opération de lecture en utilisant la connexion à la base de données slave établie par `read_connect()`. Ainsi, la charge de lecture est répartie sur le slave, permettant de soulager le master et d'améliorer les performances.
 
 
+# Découpage en microservices
+
+Nous avons découpé notre application Woodytoys en plusieurs microservices afin d'améliorer sa maintenabilité, sa scalabilité et sa flexibilité. Chaque microservice est responsable d'une fonctionnalité spécifique et peut être développé, déployé et mis à l'échelle indépendamment.
+
+Voici les microservices que nous avons créés :
+
+1. Microservice `api` :
+    - Responsabilités :
+        - Gère les opérations liées aux produits (ajout, récupération du dernier produit).
+        - Gère les opérations liées aux commandes (création, récupération du statut).
+ 
+2. Microservice `api2` :
+    - Responsabilités :
+        - Gère les opérations spécifiques aux produits.
+
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/944e03e3-8fb3-41a9-a6ad-8137454ca56a)
+
+En découpant notre application en microservices, nous avons obtenu les bénéfices suivants :
+
+- **Développement indépendant** : Chaque microservice peut être développé par une équipe dédiée, ce qui permet une meilleure répartition des tâches et une spécialisation des compétences.
+- D**éploiement flexible** : Les microservices peuvent être déployés indépendamment les uns des autres, ce qui facilite les mises à jour et les déploiements continus.
+- **Scalabilité ciblée** : Chaque microservice peut être mis à l'échelle de manière indépendante en fonction de sa charge de travail, ce qui permet une utilisation plus efficace des ressources.
+- **Résilience accrue** : En cas de panne d'un microservice, les autres microservices peuvent continuer à fonctionner de manière autonome, ce qui améliore la résilience globale de l'application.
+
+# Utilisation d'un message broker (RabbitMQ)
+
+Nous avons intégré RabbitMQ comme message broker dans notre application Woodytoys pour permettre une communication asynchrone entre nos microservices. RabbitMQ agit comme un intermédiaire qui permet aux microservices d'échanger des messages de manière découplée.
+
+Voici comment nous avons utilisé RabbitMQ dans notre code :
+
+1. Configuration de la connexion à RabbitMQ :
+   - Dans le fichier `main.py`, nous avons configuré la connexion à RabbitMQ en utilisant la bibliothèque `pika` :
+     ```python
+     import pika
+
+     rabbitmq_host = os.environ.get('RABBITMQ_HOST', 'rabbitmq')
+     connection = pika.BlockingConnection(pika.ConnectionParameters(host=rabbitmq_host))
+     channel = connection.channel()
+     ```
+   - Nous avons récupéré l'hôte RabbitMQ à partir de la variable d'environnement `RABBITMQ_HOST` (par défaut, `'rabbitmq'`).
+   - Nous avons établi une connexion à RabbitMQ en utilisant `pika.BlockingConnection` et créé un canal (`channel`) pour interagir avec RabbitMQ.
+
+2. Déclaration d'une file d'attente :
+   - Avant de pouvoir envoyer ou recevoir des messages, nous devons déclarer une file d'attente dans RabbitMQ :
+     ```python
+     channel.queue_declare(queue='orders')
+     ```
+   - Nous avons déclaré une file d'attente nommée `'orders'` qui sera utilisée pour stocker les messages relatifs aux commandes.
+
+3. Envoi d'un message à RabbitMQ :
+   - Lorsqu'une nouvelle commande est créée, nous envoyons un message contenant les détails de la commande à RabbitMQ :
+     ```python
+     def process_order(order_id, order):
+         status = woody.make_heavy_validation(order)
+         woody.save_order(order_id, status, order)
+         
+         # Envoyer un message à RabbitMQ
+         channel.basic_publish(exchange='', routing_key='orders', body=json.dumps({'order_id': order_id, 'status': status}))
+     ```
+   - Dans la fonction `process_order()`, après avoir validé et enregistré la commande, nous envoyons un message à RabbitMQ en utilisant `channel.basic_publish()`.
+   - Le message est envoyé à la file d'attente `'orders'` (spécifiée par `routing_key`) sous forme de chaîne JSON contenant l'ID de la commande et son statut.
+
+4. Consommation des messages par un autre microservice :
+   - Un autre microservice (non implémenté dans cet exemple) peut consommer les messages de la file d'attente `'orders'` pour effectuer des actions supplémentaires sur les commandes.
+   - Voici un exemple de code pour consommer les messages de la file d'attente :
+     ```python
+     def callback(ch, method, properties, body):
+         order = json.loads(body)
+         print(f"Processing order: {order['order_id']}")
+         # Effectuer des actions supplémentaires sur la commande
+         
+     channel.basic_consume(queue='orders', on_message_callback=callback, auto_ack=True)
+     print('Waiting for orders. To exit press CTRL+C')
+     channel.start_consuming()
+     ```
+   - La fonction `callback()` est appelée à chaque fois qu'un message est reçu de la file d'attente `'orders'`.
+   - Le message est décodé à partir de la chaîne JSON et peut être traité pour effectuer des actions supplémentaires sur la commande.
+
+En utilisant RabbitMQ comme message broker, nous avons obtenu plusieurs avantages :
+
+- Découplage des microservices : Les microservices peuvent communiquer de manière asynchrone sans dépendre directement les uns des autres. L'envoi d'un message à RabbitMQ permet à un microservice de déléguer une tâche à un autre microservice sans avoir à attendre une réponse immédiate.
+
+- Scalabilité : Les microservices peuvent être mis à l'échelle indépendamment en fonction de la charge de travail. Plusieurs instances d'un microservice peuvent consommer les messages de la même file d'attente RabbitMQ pour répartir la charge de traitement.
+
+- Résilience : En cas de panne d'un microservice consommateur, les messages restent dans la file d'attente RabbitMQ jusqu'à ce que le microservice soit à nouveau disponible pour les traiter. Cela évite la perte de messages et assure une reprise transparente du traitement.
 
 
 
 
-
-
-# Découpe de l'application en microservices.
-Nous avons commencé le TP 10 par la découpe de l'application en microservices afin de créer une architecture modulaire et évolutive. Cela nous a permis de mieux gérer la complexité de l'application et d'améliorer sa résilience aux pannes.
-
-# Mise en place d'un message broker.
-Pour faciliter la communication entre les différents composants de l'application, l'étape suivante était la mise en place d'un message broker, en l'occurrence RabbitMQ. Cela nous a permis de créer une architecture plus déconnectée et modulaire, favorisant ainsi l'évolutivité et la résilience de l'application.
 
 # Limitation du nombre de requêtes pour l'API gateway
 En instaurant un système de "rate limiting" au niveau de la passerelle API, nous avons maintenant la capacité de réguler le flux des requêtes entrantes vers les services backend. Cela garantit une répartition équilibrée des ressources et renforce la protection contre d'éventuels abus.
