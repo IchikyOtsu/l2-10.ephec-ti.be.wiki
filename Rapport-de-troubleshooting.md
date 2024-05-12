@@ -10,8 +10,6 @@
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/1917be47-4bc7-45b5-98ef-674e8764bf1b)
 
-
-
 ## identification et explication du problème
 
 - premier problème : Nous nous sommes demandés plusieurs fois si la configuration du swarm était mauvaise ou incomplète mais cela marchait parfaitement pour le VPS principal. Nous avons également vérifié la commande pour join ("pas de problème"). Les logs nous ont ensuite aiguillé sur la possibilité que ce soit le VPS principal qui ne laissait pas entrer les deux autres VPS. Le problème étant que le firewall n'était pas encore bien configuré, nous bloquant ainsi l'accès.
