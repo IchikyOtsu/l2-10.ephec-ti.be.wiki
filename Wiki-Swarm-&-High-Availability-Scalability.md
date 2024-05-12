@@ -306,8 +306,44 @@ En utilisant RabbitMQ comme message broker, nous avons obtenu plusieurs avantage
 - Résilience : En cas de panne d'un microservice consommateur, les messages restent dans la file d'attente RabbitMQ jusqu'à ce que le microservice soit à nouveau disponible pour les traiter. Cela évite la perte de messages et assure une reprise transparente du traitement.
 
 
+# Utilisation d'une API gateway
 
+Pour simplifier l'accès à nos microservices et gérer des aspects tels que l'authentification, la limitation de débit et le routage des requêtes, nous avons mis en place une API gateway à l'aide de Nginx.
 
+Voici un extrait de la configuration Nginx qui illustre le rôle de l'API gateway :
 
-# Limitation du nombre de requêtes pour l'API gateway
-En instaurant un système de "rate limiting" au niveau de la passerelle API, nous avons maintenant la capacité de réguler le flux des requêtes entrantes vers les services backend. Cela garantit une répartition équilibrée des ressources et renforce la protection contre d'éventuels abus.
+```nginx
+server {
+    listen 5173;
+    limit_req_zone $binary_remote_addr zone=api_limit:10m rate=60r/m;
+
+    location ^~ /api/products/ {
+        limit_req zone=api_limit burst=20 nodelay;
+        proxy_pass http://api2:5000;
+    }
+
+    location /api {
+        limit_req zone=api_limit burst=20 nodelay;
+        proxy_pass http://api:5000;
+    }
+
+    location / {
+        proxy_pass http://front:80;
+        limit_rate 300k;
+    }
+}
+```
+
+Dans cette configuration, l'API gateway :
+- Écoute sur le port 5173.
+- Limite le débit des requêtes à 60 requêtes par minute par adresse IP.
+- Route les requêtes commençant par `/api/products/` vers le microservice `api2`.
+- Route les requêtes commençant par `/api` vers le microservice `api`.
+- Route les autres requêtes vers le microservice `front`.
+- Limite le débit de téléchargement pour les requêtes destinées au microservice `front` à 300 Ko/s.
+
+L'API gateway offre plusieurs avantages :
+- Point d'entrée unique : Les clients n'ont besoin de connaître que l'URL de l'API gateway, qui se charge de router les requêtes vers les microservices appropriés.
+- Sécurité : L'API gateway peut gérer l'authentification, l'autorisation et la limitation de débit de manière centralisée.
+- Simplicité : Les microservices peuvent évoluer indépendamment sans impacter les clients, car l'API gateway abstrait les détails internes de l'architecture.
+
