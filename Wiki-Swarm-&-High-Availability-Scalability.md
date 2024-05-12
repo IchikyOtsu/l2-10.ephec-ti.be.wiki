@@ -121,6 +121,45 @@ Il est important de noter que la gestion du cache nécessite une attention parti
 
 Il est essentiel de choisir une durée d'expiration appropriée en fonction de la fréquence de mise à jour des données et des besoins de l'application. Une durée trop courte entraînera des accès fréquents à la base de données, tandis qu'une durée trop longue risque de servir des données obsolètes.
 
+# Utilisation d'un CDN (Content Delivery Network)
+
+Pour améliorer les performances de notre application Woodytoys, nous avons implémenté un CDN. L'objectif principal d'un CDN est de distribuer efficacement les ressources statiques, telles que les images, les fichiers CSS et JavaScript, à partir de serveurs proches des utilisateurs. Cela permet de réduire la latence et d'accélérer le chargement des pages.
+
+Nous avons utilisé GCore comme fournisseur de CDN. GCore offre un réseau mondial de serveurs de cache qui peuvent délivrer nos ressources statiques de manière rapide et fiable.
+
+## Configuration du CDN
+
+Pour intégrer GCore à notre application Woodytoys, nous avons suivi les étapes de configuration suivantes :
+
+1. Nous avons créé un compte sur la plateforme GCore et configuré un nouveau projet.
+
+2. Dans le fichier de zone de notre domaine, nous avons ajouté un enregistrement CNAME pour rediriger les requêtes vers le domaine du CDN fourni par GCore :
+   ```
+	cdn.dev CNAME cl-gl20a138e0.gcdn.co.
+   ```
+
+3. Nous avons modifié le code HTML de notre application pour utiliser les URL du CDN lors du chargement des ressources statiques. Par exemple :
+   ```html
+   <img style="position: absolute ; top:0 ; left: 0; z-index: -100;" src="http://cdn.dev.l2-10.ephec-ti.be/5mo.jpg" alt="image"/>
+   ```
+
+## Résultats et impact sur les performances
+
+L'utilisation du CDN a eu un impact significatif sur les performances de notre application Woodytoys. Voici quelques observations :
+
+1. Réduction du temps de chargement des pages :
+   - Avant l'utilisation du CDN, le temps de chargement d'une page pouvait atteindre plus de 4 à 5 secondes.
+   - Après la mise en place du CDN, le temps de chargement a été réduit à moins d'une seconde.
+
+![[IMG - 20240512-4.png]]
+
+2. Distribution efficace des ressources statiques :
+   - Le CDN a permis de distribuer les ressources statiques, telles que les images, à partir de serveurs proches des utilisateurs.
+   - Cela a réduit la latence et amélioré la vitesse de chargement des pages pour les utilisateurs situés dans différentes régions géographiques.
+
+3. Réduction de la charge sur le serveur principal :
+   - En déléguant la distribution des ressources statiques au CDN, nous avons réduit la charge sur notre serveur principal.
+   - Cela a permis d'améliorer la scalabilité et la disponibilité de notre application.
 
 
 
@@ -130,23 +169,6 @@ Il est essentiel de choisir une durée d'expiration appropriée en fonction de l
 
 
 
-
-
-
-
-
-
-
-# Mise en place du CDN
-Pour améliorer la diffusion du contenu de l'application WoodyToys, la mise en place d'un CDN était nécessaire. Cela nous a permis d'observer la livraison plus rapide de contenu sur Internet en utilisant des serveurs répartis géographiquement.
-
-Pour le CDN, nous avons utilisé GCORE, qui nous a notamment permis d'obtenir un CNAME, Resource Recorde que nous ajoutons directement dans le fichier de zone DNS afin que chaque requête pour notre domaine cdn soit rediriger par GCORE vers le serveur le plus approprié :
-
-![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/90665eff-34fe-455f-9093-cd560fea9e2e)
-
-GCORE nous permet également de gérer l'image de fond grâce au CDN :
-
-![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/3efc54c9-e140-4193-ad09-c028939af709)
 
 # Découpe de l'application en microservices.
 Nous avons commencé le TP 10 par la découpe de l'application en microservices afin de créer une architecture modulaire et évolutive. Cela nous a permis de mieux gérer la complexité de l'application et d'améliorer sa résilience aux pannes.
