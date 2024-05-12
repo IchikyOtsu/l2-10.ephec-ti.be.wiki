@@ -13,7 +13,7 @@ Nous avons déployé Woodytoys en même temps que le stack de notre projet en mo
 
 ![Capture d'écran 2024-05-12 210806](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/07fff81b-0e3a-4b6d-8e63-60ba3763de40)
 
-### Publication des ports
+## Publication des ports
 
 Lors de la définition du service Nginx dans notre fichier `docker-compose.yml`, nous avons spécifié le mappage de port suivant :
 
@@ -35,7 +35,7 @@ Une approche alternative consiste à utiliser le mode "host" pour la publication
 
 Dans notre cas, nous avons choisi de conserver la publication des ports sur tous les nœuds du cluster pour des raisons de simplicité et de facilité d'accès.
 
-### Répartition de charge avec DNS round-robin
+## Répartition de charge avec DNS round-robin
 
 Docker Swarm nous permet, via un point d'entrée, d'accéder à nos services même s'ils ne tournent pas sur notre VPS. Pour régler un éventuel problème de surcharge à ce point d'entrée et donc son indisponibilité, nous avons mis en place un DNS round-robin.
 
@@ -43,7 +43,7 @@ Docker Swarm nous permet, via un point d'entrée, d'accéder à nos services mê
 
 En cas de défaillance d'un des nœuds, le DNS round-robin continuera à diriger les requêtes vers les autres nœuds disponibles, garantissant ainsi la continuité du service.
 
-### Gestion des services avec Docker Swarm
+## Gestion des services avec Docker Swarm
 
 Docker Swarm offre une multitude d'options pour gérer et manipuler les services déployés. Nous avons exploré quelques-unes de ces fonctionnalités pour mieux comprendre le comportement de notre application Woodytoys dans un environnement Swarm.
 
@@ -57,7 +57,7 @@ docker service scale woodytoys_api=3
 
 Cette commande met à l'échelle le service `woodytoys_api` en le répliquant sur 3 instances. Docker Swarm se charge automatiquement de distribuer les réplicas sur les différents nœuds du cluster.
 
-#### Mise à jour des services
+### Mise à jour des services
 
 Nous avons également expérimenté la mise à jour des services en utilisant la commande `docker service update`. Par exemple, pour mettre à jour l'image d'un service :
 
@@ -68,13 +68,13 @@ docker service update --image ichiky/woody_api:latest woodytoys_api
 Cette commande met à jour le service `woodytoys_api` en utilisant la dernière version de l'image `ichiky/woody_api`. Docker Swarm gère automatiquement le déploiement de la nouvelle version du service tout en assurant une interruption minimale.
 
 
-## Utilisation de la stratégie "Cache-Aside" dans Woodytoys
+# Utilisation de la stratégie "Cache-Aside" dans Woodytoys
 
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/f7a53412-6e30-4ee5-a608-221f6f9dbd9c)
 
 Dans notre application Woodytoys, nous avons implémenté la stratégie de cache "Cache-Aside" pour améliorer les performances et réduire la charge sur la base de données. La stratégie "Cache-Aside" consiste à utiliser un cache en plus de la base de données pour stocker les données fréquemment accédées.
 
-### Exemple : Récupération du dernier produit
+## Exemple : Récupération du dernier produit
 
 Dans le fichier `main.py`, nous avons un exemple concret de l'utilisation de la stratégie "Cache-Aside" pour la récupération du dernier produit. Voici le code pertinent :
 
@@ -105,7 +105,7 @@ Dans cet exemple, lorsqu'une requête est effectuée pour obtenir le dernier pro
 
 4. Enfin, nous retournons le dernier produit récupéré.
 
-### Avantages de la stratégie "Cache-Aside"
+## Avantages de la stratégie "Cache-Aside"
 
 L'utilisation de la stratégie "Cache-Aside" présente plusieurs avantages :
 
@@ -115,7 +115,7 @@ L'utilisation de la stratégie "Cache-Aside" présente plusieurs avantages :
 
 3. **Évolutivité et performance** : En répartissant la charge entre le cache et la base de données, nous pouvons gérer un plus grand nombre de requêtes simultanées et améliorer les performances globales de l'application.
 
-### Gestion du cache
+## Gestion du cache
 
 Il est important de noter que la gestion du cache nécessite une attention particulière. Dans notre exemple, nous avons défini une expiration de 60 secondes pour les données en cache. Cela signifie que les données seront rafraîchies depuis la base de données après ce délai.
 
