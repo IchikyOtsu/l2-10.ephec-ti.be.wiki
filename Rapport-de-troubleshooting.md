@@ -17,6 +17,7 @@ Voici une version mise en forme et enrichie de votre rapport de troubleshooting 
 
 ### Correction du problème et validation de la solution
 - Nous avons modifié le firewall du VPS principal pour autoriser l'accès et ouvert les ports nécessaires sur les deux autres VPS. Après ces modifications, nous avons pu rejoindre le swarm avec succès.
+
 ![commandes](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/ad933d1e-e389-45ab-96da-5115916cc9f0)
 
 ## Deuxième Problème
