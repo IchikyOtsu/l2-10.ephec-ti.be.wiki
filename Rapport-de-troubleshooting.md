@@ -2,23 +2,42 @@ Voici une version mise en forme et enrichie de votre rapport de troubleshooting 
 
 # Rapport de Troubleshooting
 
+Voici le texte du premier problème avec la capture tcpdump présentée comme preuve de la résolution du problème :
+
 ## Premier Problème
 
 ### Identification des outils permettant la collecte des symptômes
+
 - `docker service logs` :
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/33ca1a85-3fca-4aa9-8e3f-096c08a16582)
 
 ### Analyse des symptômes
-- Premier problème : Impossible de rejoindre le swarm du VPS principal (54.37.15.108). Les logs indiquent un timeout.
+
+- Impossible de rejoindre le swarm du VPS principal (54.37.15.108). Les logs indiquent un timeout.
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/1917be47-4bc7-45b5-98ef-674e8764bf1b)
 
 ### Identification et explication du problème
+
 - Après avoir vérifié la configuration du swarm et la commande pour rejoindre le cluster, nous avons suspecté que le VPS principal bloquait l'accès aux deux autres VPS. Le problème était lié à une configuration incomplète du firewall sur le VPS principal.
 
 ### Correction du problème et validation de la solution
+
 - Nous avons modifié le firewall du VPS principal pour autoriser l'accès et ouvert les ports nécessaires sur les deux autres VPS. Après ces modifications, nous avons pu rejoindre le swarm avec succès.
 
 ![commandes](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/147084320/ad933d1e-e389-45ab-96da-5115916cc9f0)
+
+- Pour valider la résolution du problème, nous avons capturé le trafic réseau sur le port 2377 à l'aide de tcpdump :
+
+```bash
+sudo tcpdump -i eth0 -n -c 100 'port 2377'
+```
+
+Sortie après la résolution du problème :
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/8cf349aa-7b29-44cf-8bb7-f237c682af7d)
+
+La capture tcpdump montre des échanges de paquets TCP réussis entre les nœuds du cluster Docker Swarm sur le port 2377, confirmant que la communication fonctionne correctement après la résolution du problème de configuration du firewall.
 
 ## Deuxième Problème
 
