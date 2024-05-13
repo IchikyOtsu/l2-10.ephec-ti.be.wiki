@@ -37,3 +37,35 @@ Voici une version mise en forme et enrichie de votre rapport de troubleshooting 
 
 ### Correction du problème et validation de la solution
 - Nous avons déplacé le dossier du projet au même emplacement sur tous les VPS. Après cette modification, les services se sont répartis équitablement entre les trois VPS.
+
+
+Voici le troisième problème rédigé selon le même schéma, en abordant le démarrage trop rapide du reverse proxy par rapport aux services d'API :
+
+## Troisième Problème
+
+### Identification des outils permettant la collecte des symptômes
+- `docker service logs reverse` :
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/bad1faa3-c072-4dc6-8ced-0263fba20343)
+
+
+- `docker service ls` :
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/8ffc09fc-1a6c-4dcf-8858-fdcb276ae2e0)
+
+### Analyse des symptômes
+- Les logs du service reverse_proxy indiquent des erreurs de connexion refusée lors de la tentative de connexion aux services d'API en amont (api1 et api2). La commande `docker service ls` montre que les services d'API ne sont pas encore complètement démarrés (0/1 répliques).
+
+### Identification et explication du problème
+- Le service reverse_proxy démarre plus rapidement que les services d'API. Lors de son démarrage, le reverse proxy tente de se connecter aux services d'API, mais ces derniers ne sont pas encore prêts à recevoir des requêtes. Cela entraîne des erreurs de connexion refusée et le plantage du reverse proxy.
+
+### Correction du problème et validation de la solution
+- Ce problème se résout de lui-même une fois que les services d'API sont complètement démarrés. Docker Swarm gère automatiquement le redémarrage du service reverse proxy lorsque les dépendances (api1 et api2) sont prêtes.
+
+Après quelques instants, on peut observer que tous les services sont correctement démarrés :
+
+![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/c108b8c1-675f-478a-a11c-4fd49228d55a)
+
+Le service reverse proxy est maintenant opérationnel et capable de rediriger les requêtes vers les services d'API.
+
+Ce problème met en évidence un cas courant lors du démarrage de services interdépendants dans Docker Swarm. Bien que le problème se résolve de lui-même grâce à la gestion automatique des dépendances par Docker Swarm, il est important de surveiller les logs et l'état des services pour s'assurer que tout fonctionne correctement après le démarrage initial.
+
+
