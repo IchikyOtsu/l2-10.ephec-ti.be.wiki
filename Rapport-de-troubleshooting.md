@@ -43,9 +43,11 @@ La capture tcpdump montre des échanges de paquets TCP réussis entre les nœuds
 
 ### Identification des outils permettant la collecte des symptômes
 - `docker ps` :
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/cdc98c7d-a452-4f20-a27e-b87c5cb85d15)
 
 - `docker service ls` :
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/146989128/b016c19a-dc77-4f1d-9e0c-05faf4f76645)
 
 ### Analyse des symptômes
@@ -64,10 +66,12 @@ Voici le troisième problème rédigé selon le même schéma, en abordant le d�
 
 ### Identification des outils permettant la collecte des symptômes
 - `docker service logs reverse` :
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/bad1faa3-c072-4dc6-8ced-0263fba20343)
 
 
 - `docker service ls` :
+
 ![image](https://github.com/IchikyOtsu/l2-10.ephec-ti.be/assets/66952647/8ffc09fc-1a6c-4dcf-8858-fdcb276ae2e0)
 
 ### Analyse des symptômes
